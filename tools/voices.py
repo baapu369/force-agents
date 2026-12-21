@@ -10,6 +10,8 @@ CAST = {
     'cmdr-f': dict(voice='hf_alpha', speed=0.95, lang='en-us', fx=None),
     'cmdr-m': dict(voice='hm_omega', speed=0.95, lang='en-us', fx=None),
     'nudge': dict(voice='af_bella', speed=1.1, lang='en-us', fx='asetrate=24000*1.08,aresample=24000,atempo=0.95'),
+    'magneta': dict(voice='bf_isabella', speed=0.92, lang='en-gb', fx='asetrate=24000*0.9,aresample=24000,atempo=1.08,aecho=0.8:0.6:55:0.3'),
+    'slick': dict(voice='af_nicole', speed=0.95, lang='en-us', fx='asetrate=24000*1.02,aresample=24000,atempo=0.98,aecho=0.8:0.5:40:0.2'),
     'still': dict(voice='am_onyx', speed=0.88, lang='en-us', fx='asetrate=24000*0.84,aresample=24000,atempo=1.12,aecho=0.8:0.6:70:0.3'),
 }
 

@@ -8,10 +8,12 @@ import { MISSIONS } from './data/missions.js';
 import { QUESTIONS } from './data/questions.js';
 import { runQuestions, runRush, newRun } from './quiz.js';
 import M1 from './missions/m1.js';
+import M2 from './missions/m2.js';
+import M3 from './missions/m3.js';
 import { CLIPS as COMMON_CLIPS } from './data/voice-common.js';
 
 AUDIO.registerClips(COMMON_CLIPS); // lines every mission can use (the spelling note)
-const DEFS = { 1: M1 };
+const DEFS = { 1: M1, 2: M2, 3: M3 };
 const KEY = 'forceAgents.v1';
 
 // ---------------- saving (one save slot per player on this browser) ----------------
@@ -214,7 +216,7 @@ function openMissionList() {
     return `<button class="mcard ${open ? '' : 'locked'} ${p?.done ? 'done' : ''}" data-m="${m.id}" ${open ? '' : 'aria-disabled="true"'}>
       <span class="n">Mission ${m.id} · page${/to|,/.test(m.pages) ? 's' : ''} ${esc(m.pages)}</span><b>${esc(m.title)}</b><span class="s">${esc(s)}</span></button>`;
   }).join('');
-  const c = modal(`<h2>Missions</h2><p class="small muted">Mission 1 is ready. The others come in the next builds.</p><div class="mgrid">${cards}</div>
+  const c = modal(`<h2>Missions</h2><p class="small muted">Missions 1 to 3 are ready. The others come in the next builds.</p><div class="mgrid">${cards}</div>
     <div class="row end"><button class="btn ghost" data-act="close">Close</button></div>`);
   c.onclick = e => {
     const b = e.target.closest('[data-m]');
@@ -289,8 +291,9 @@ function setStep(name) {
   $('#misSteps').innerHTML = STEPS.map((s, k) => `<li class="${k === i ? 'on' : k < i ? 'done' : ''}">${s}</li>`).join('');
 }
 
-async function startMission(id) {
+async function startMission(id, opts = {}) {
   const def = DEFS[id]; if (!def) return;
+  if (current?.cleanup) { try { current.cleanup(); } catch (e) { /* ignore */ } current = null; }
   unlock();
   hub.orbit = false;
   $('#hubHud').classList.add('hidden');
@@ -327,7 +330,8 @@ async function startMission(id) {
     setSteps(def, challenge);
     // 1. briefing
     setStep('Briefing');
-    await briefing(def, ctx);
+    if (!opts.retrain) await briefing(def, ctx);
+    else { stopShow(); hidePanel(); toast('Back to training. Every right answer will weaken the villain next time.', 3500); }
     // 2. fly-in
     setStep('Training');
     stop();
@@ -354,7 +358,12 @@ async function startMission(id) {
     await intro(ctx, 'Think!', `${nums[think.length] || think.length} harder question${think.length === 1 ? '' : 's'}. The answers are in your chapter, but you need to think one step further. Each is worth ${(think[0] && think[0].points) || 200} points.`, 'Start Think!');
     await runQuestions(think, run, { kicker: 'Think!', flair }); check();
     // boss round (missions that have one)
-    if (def.boss) { setStep('Boss'); await def.boss(ctx, run); check(); }
+    if (def.boss) {
+      setStep('Boss');
+      const res = await def.boss(ctx, run); check();
+      if (res === 'retrain') { startMission(id, { retrain: true }); return; }
+      if (res === 'abort') { abortMission(); return; }
+    }
     // second chance at every question missed in the earlier missions (Grand Challenge)
     if (def.reviewMissed) { setStep('Second chance'); await secondChance(def, ctx, run, id); check(); }
     // 5. rush (challenge only)
@@ -397,7 +406,7 @@ async function secondChance(def, ctx, run, id) {
 }
 
 async function bonusIntro(ctx, def) {
-  const l = def.bonusLine || { who: 'breeze', text: 'You unlocked a hidden bonus question!' };
+  const l = def.bonusLine || { who: 'nudge', text: 'You unlocked a hidden bonus question!' };
   sfx.fanfare();
   const p = showPanel(`<div class="kicker">Hidden bonus</div><h2>Bonus unlocked!</h2>${sayHTML(l)}`, '<button class="btn primary pulse" data-act="go">Show me</button>');
   say(l.text, { who: l.who });

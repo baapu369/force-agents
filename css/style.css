@@ -259,3 +259,16 @@ input[type=range]{accent-color:var(--cyan);min-width:140px}
 .meter.band .bar i{position:relative;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.7))}
 .hint b{color:#ffd9b8}
 #view{cursor:crosshair}
+.boss .hp.power i{background:linear-gradient(90deg,#9fe8ff,#ff3a5c)}
+.rule{padding:10px 12px;border-radius:12px;background:rgba(255,201,60,.12);border-left:4px solid var(--gold);font-size:17px;margin:6px 0 10px}
+.rule b{display:block;font-size:19px;margin-bottom:2px}
+.dial{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0}
+.dial .btn{min-width:52px}
+.dialv{min-width:110px;text-align:center;font-family:"Exo 2",sans-serif}
+.dialv b{font-size:40px;color:var(--gold);line-height:1}
+.dialv span{font-size:18px;color:var(--mute)}
+#dlR{width:100%}
+.say.magneta{border-left-color:#ff3a5c;background:rgba(255,58,92,.1)}.say.magneta .who{color:#ff8aa0}
+.say.slick{border-left-color:#39ffb0;background:rgba(57,255,176,.08)}.say.slick .who{color:#8fffd4}
+.keypad{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.keypad input{width:140px;font-size:22px;text-align:center}

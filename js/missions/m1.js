@@ -6,6 +6,7 @@ import { buildArena, COL } from '../scenes/arena.js';
 import { sfx, say, stop, registerClips, preloadClips, setMusic, setMusicIntensity } from '../audio.js';
 import { esc, shuffle } from '../ui.js';
 import { makeKit, allText } from './kit.js';
+import { calcBoss, SHOTS } from './boss.js';
 import { L, REACT, BOSS, MOVES, EFFECTS, JOBS } from './m1-script.js';
 import { CLIPS } from '../data/voice-m1.js';
 
@@ -143,7 +144,7 @@ export default {
   },
   flair: K.flair,
   bonusLine: L.bonus,
-  async boss(ctx, run) { await bossFight(ctx, run); },
+  async boss(ctx, run) { return bossFight(ctx, run); },
 };
 
 // ======================= Training 1: Launch Lane =======================
@@ -579,139 +580,13 @@ async function freezeField(ctx) {
     keys, btn: 'On to the questions' });
 }
 
-// ======================= Boss: Baron Still =======================
+// ======================= Boss: Baron Still (calculated shots) =======================
 async function bossFight(ctx, run) {
-  ctx.setScene(A); A.only('lane', 'baron', 'ball');
-  const B = A.props.baron, bolt = A.props.bolt, arrow = A.props.arrow, ball = A.props.ball;
-  ball.visible = false;
-  A.props.target.visible = false;
-  B.position.set(0, 1.2, -12); B.userData.baseY = 1.2; B.scale.setScalar(1); B.rotation.y = 0; B.userData.setMood('grumpy');
-  await ctx.cam(...CAM.boss, 1.2);
-  await panelTalk(ctx, { kicker: 'Boss round', title: 'Baron Still', keys: ['bossA', 'bossB'], btn: 'Fight!' });
-  setMusic('fast');
-  const need = 5, total = ctx.challenge ? 150 : 210;
-  const end = performance.now() + total * 1000;
-  let hits = 0, left = total, over = false, lastBeat = 0, bt = 0;
-  A.tick = (dt) => { bt += dt; A.bossT = bt; B.position.x = Math.sin(bt * 0.8) * 3.6; };
-  const hp = () => `<div class="boss"><div class="bosslab"><span>Baron Still's armour</span><b>${need - hits} of ${need}</b></div><div class="hp"><i style="width:${((need - hits) / need) * 100}%"></i></div>
-    <div class="countdown"><div class="cdlab"><span>Time left</span><b id="cdS">${Math.ceil(left)} s</b></div><div class="bar"><i id="cdB" style="width:${(left / total) * 100}%"></i></div></div></div>`;
-  const timer = setInterval(() => {
-    left = Math.max(0, (end - performance.now()) / 1000);
-    const k = left / total;
-    const s = document.getElementById('cdS'), b = document.getElementById('cdB');
-    if (s) s.textContent = `${Math.ceil(left)} s`;
-    if (b) { b.style.width = (k * 100).toFixed(1) + '%'; b.classList.toggle('low', k < 0.35); }
-    setMusicIntensity(1 + (1 - k) * 0.5);
-    if (k < 0.3 && performance.now() - lastBeat > 700) { lastBeat = performance.now(); sfx.heartbeat(); }
-    if (left <= 0 && !over) { over = true; document.querySelector('#panel [data-act=timeup]')?.click(); }
-  }, 200);
-  let qs = shuffle(BOSS), qi = 0;
-  try {
-    while (hits < need && !over) {
-      if (qi >= qs.length) { qs = shuffle(BOSS); qi = 0; }
-      const q = qs[qi++];
-      const opts = q.type === 'tf' ? [{ t: 'True', v: true }, { t: 'False', v: false }] : shuffle(q.options.map((t, k) => ({ t, v: k })));
-      let p = ctx.showPanel(`<div class="kicker">Boss round</div>${hp()}${lineHTML({ who: 'still', text: q.q })}
-        <div class="chips ${q.type === 'tf' ? '' : 'col'}">${opts.map((x, k) => `<button class="chip" data-act="a${k}">${esc(x.t)}</button>`).join('')}</div><button hidden data-act="timeup"></button>`);
-      say(q.q, { who: 'still' });
-      dbg('choice', q.type === 'tf' ? (q.answer ? 'True' : 'False') : q.options[q.correct]);
-      const a = await ctx.act(p, null);
-      if (a === 'timeup') break;
-      const x = opts[Number(a.slice(1))];
-      const ok = q.type === 'tf' ? x.v === q.answer : x.v === q.correct;
-      p.querySelectorAll('.chip').forEach(c => (c.disabled = true));
-      p.querySelector(`[data-act="${a}"]`).classList.add(ok ? 'right' : 'wrong');
-      if (!ok) {
-        sfx.wrong(); B.userData.setMood('laugh');
-        const r = pick('taunt'), right = q.type === 'tf' ? (q.answer ? 'True' : 'False') : q.options[q.correct];
-        (p.querySelector('.pbody') || p).insertAdjacentHTML('beforeend', `<div class="fb bad">${lineHTML(r)}<b>Answer: ${esc(right)}.</b></div>`);
-        await say(r.text, { who: r.who }); ctx.check();
-        B.userData.setMood('grumpy');
-        continue;
-      }
-      sfx.correct(); stop();
-      // aim and fire the charged bolt
-      p = ctx.showPanel(`<div class="kicker">Boss round</div>${hp()}<h2>Bolt charged!</h2><p class="caption small">Drag back and let go to fire. He moves, so aim a little ahead of him.</p><button hidden data-act="timeup"></button><button hidden data-act="fired"></button>`);
-      const res = await fireBolt(ctx, () => over);
-      if (res === null) break;
-      if (res) {
-        hits++; run.score += 100; run.onScore && run.onScore(run);
-        sfx.zap(); B.userData.hit(); B.userData.setMood('hurt');
-        A.burstAt(B.position.clone().setY(2), 5, COL.ORANGE);
-        const r = pick('hit');
-        (p.querySelector('.pbody') || p).insertAdjacentHTML('beforeend', `<div class="fb good">${lineHTML(r)}<b>Direct hit! +100 points.</b></div>`);
-        await say(r.text, { who: r.who }); ctx.check();
-      } else {
-        const r = pick('miss');
-        (p.querySelector('.pbody') || p).insertAdjacentHTML('beforeend', `<div class="fb bad">${lineHTML(r)}</div>`);
-        await say(r.text, { who: r.who }); ctx.check();
-      }
-      B.userData.setMood('grumpy');
-    }
-  } finally { clearInterval(timer); setMusicIntensity(1); }
-  A.tick = null; arrow.visible = false; bolt.visible = false;
-  const won = hits >= need;
-  if (won) {
-    ctx.award(300); sfx.fanfare(); B.userData.setMood('hurt');
-    const y0 = B.position.y;
-    await ctx.tween(1.8, k => { B.scale.setScalar(Math.max(0.001, 1 - k)); B.position.y = y0 + k * 3; B.rotation.y = k * 8; });
-    B.visible = false; B.rotation.y = 0;
-  }
-  setMusic('calm');
-  const keys = won ? ['bossWin1', 'bossWin2'] : ['bossLose1', 'bossLose2'];
-  const p = ctx.showPanel(`<div class="kicker">Boss round</div><h2>${won ? 'Baron Still defeated!' : 'Baron Still escapes'}</h2>
-    <p class="caption">${hits} direct hit${hits === 1 ? '' : 's'}: <b>+${hits * 100}</b> points${won ? ', plus a <b>300</b> point victory bonus' : ''}.</p>${show(...keys)}`,
-  '<button class="btn primary pulse" data-act="go">Continue</button>');
-  talk(...keys);
-  await ctx.act(p, ['go']); stop();
+  ctx.setScene(A); A.only('lane', 'baron');
+  A.props.target.visible = false; A.tick = null;
+  const r = await calcBoss(ctx, run, { A, V: A.props.baron, K, who: 'still', name: 'Baron Still', BOSS,
+    keys: { start: ['bossA', 'bossB'], win: ['bossWin1', 'bossWin2'], lose: ['bossLose1', 'bossLose2'], over: ['bossOver1', 'bossOver2'] },
+    shot: SHOTS.newtons });
   A.props.target.visible = true;
-}
-
-// resolves true (hit), false (miss) or null (time ran out while aiming)
-function fireBolt(ctx, isOver) {
-  return new Promise((resolve, reject) => {
-    const B = A.props.baron, bolt = A.props.bolt, arrow = A.props.arrow;
-    const from = new THREE.Vector3(0, 1.0, 6);
-    const dir = new THREE.Vector3(0, 0, -1);
-    let aiming = false, fired = false;
-    arrow.visible = false;
-    const stopDrag = onDrag({
-      down: () => { if (!fired) aiming = true; },
-      move: (e, sx, sy) => {
-        if (!aiming || fired) return;
-        const g0 = hitPlane(sx, sy, GROUND), g1 = hitPlane(e.clientX, e.clientY, GROUND);
-        if (g0 && g1) { const d = g0.sub(g1); d.y = 0; if (d.lengthSq() > 1e-4 && d.z < 0) dir.copy(d.normalize()); }
-        let ang = Math.atan2(dir.x, -dir.z); ang = Math.max(-0.5, Math.min(0.5, ang)); dir.set(Math.sin(ang), 0, -Math.cos(ang));
-        arrow.visible = true; arrow.position.copy(from).setY(0.5); arrow.lookAt(arrow.position.clone().add(dir));
-        arrow.userData.set(3, COL.ORANGE);
-      },
-      up: (e, sx, sy) => {
-        if (!aiming || fired) return; aiming = false;
-        if (pxPower(e.clientX - sx, e.clientY - sy) < 0.05) { arrow.visible = false; return; }
-        launch();
-      },
-    });
-    window.FA && (window.FA.debug.fire = (ang = null) => { // test hook: aim at where he will be
-      if (ang === null) { const x = Math.sin(((A.bossT || 0) + 0.9) * 0.8) * 3.6; ang = Math.atan2(x, 18); }
-      dir.set(Math.sin(ang), 0, -Math.cos(ang)); launch();
-    });
-    const watch = setInterval(() => {
-      try { ctx.check(); } catch (er) { cleanup(); reject(er); return; }
-      if (isOver() && !fired) { cleanup(); resolve(null); }
-    }, 200);
-    function cleanup() { clearInterval(watch); stopDrag(); arrow.visible = false; }
-    function launch() {
-      fired = true; arrow.visible = false; stopDrag(); sfx.zap();
-      bolt.position.copy(from); bolt.visible = true;
-      const v = dir.clone().multiplyScalar(20);
-      const prev = A.tick;
-      A.tick = (dt, t) => {
-        if (prev) prev(dt, t);
-        bolt.position.addScaledVector(v, dt);
-        const d = Math.hypot(bolt.position.x - B.position.x, bolt.position.z - B.position.z);
-        if (d < 1.6) { bolt.visible = false; A.tick = prev; clearInterval(watch); resolve(true); return; }
-        if (bolt.position.z < -18 || Math.abs(bolt.position.x) > 14) { bolt.visible = false; A.tick = prev; clearInterval(watch); resolve(false); }
-      };
-    }
-  });
+  return r;
 }

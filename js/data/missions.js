@@ -3,9 +3,9 @@
 export const MISSIONS = [
   { id: 1, title: 'Gauntlet Training', cell: 'Push and Pull', pages: '134, 142', built: true, villain: 'Baron Still',
     blurb: 'What a force is, push, pull, impulse, stretch and squeeze, what a force can do, and the units dyne and newton.' },
-  { id: 2, title: 'Invisible Hands', cell: 'Action at a Distance', pages: '135 to 136', built: false, villain: 'Madam Magneta',
+  { id: 2, title: 'Invisible Hands', cell: 'Action at a Distance', pages: '135 to 136', built: true, villain: 'Madam Magneta',
     blurb: 'Contact forces and forces at a distance: muscular, gravitational, electrostatic and magnetic force. 1 kgf = 9.8 N.' },
-  { id: 3, title: 'Grip Wars', cell: 'Grip', pages: '136', built: false, villain: 'Countess Slick',
+  { id: 3, title: 'Grip Wars', cell: 'Grip', pages: '136', built: true, villain: 'Countess Slick',
     blurb: 'Friction: why a rolling ball and a swing stop, smooth and rough surfaces, and why area does not matter.' },
   { id: 4, title: 'Roll, Slide, Stick', cell: 'Three Frictions', pages: '137', built: false, villain: 'Countess Slick',
     blurb: 'Static, sliding and rolling friction, which is biggest, and why rollers move heavy loads.' },

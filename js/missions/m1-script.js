@@ -59,7 +59,9 @@ export const L = {
 
   // ---- boss ----
   bossA: s('You think a glove can beat me? I am Baron Still. Answer my questions, if you can.'),
-  bossB: n('Every right answer charges one force bolt. Then drag back and let go to fire it at him. He moves, so aim ahead of him!'),
+  bossB: n('Every right answer charges one force bolt. Then do the maths: set exactly the right number of newtons on the dial. Too much and the bolt flies over him. Too little and it falls short.'),
+  bossOver1: s('Ha ha ha! Every wrong answer made me stronger. Now I am unstoppable! Run along, little agent.'),
+  bossOver2: c('Agent, retreat! He is too strong right now. Go back to training, sharpen up, and every right answer will weaken him.'),
   bossWin1: s('No! My Freeze Field! Everything is moving again! I will be back, Agent!'),
   bossWin2: c('Outstanding, Agent. The first power cell in the Academy core is lit.'),
   bossLose1: s('Ha! Still standing. Come back when you know your forces.'),

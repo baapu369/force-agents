@@ -97,6 +97,8 @@ export const CAST = {
   cmdr: { get name() { return settings.voice === 'male' ? 'Commander Bal' : 'Commander Shakti'; }, pitch: 1, rate: 1 },
   nudge: { name: 'Nudge', pitch: 1.3, rate: 1.08 },
   still: { name: 'Baron Still', pitch: 0.55, rate: 0.86 },
+  magneta: { name: 'Madam Magneta', pitch: 0.8, rate: 0.92 },
+  slick: { name: 'Countess Slick', pitch: 1.1, rate: 0.95 },
 };
 let srcNode = null;
 // Each character's lines are joined into a few sound files; a clip is [file, start, length].

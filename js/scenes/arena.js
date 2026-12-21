@@ -136,16 +136,18 @@ export function makeBaron() {
   const shield = new THREE.Mesh(new THREE.SphereGeometry(1.9, 32, 20), new THREE.MeshBasicMaterial({ color: ICE, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending }));
   shield.position.y = 1.7; g.add(shield);
   g.userData.shield = shield;
-  let flash = 0, mood = 'grumpy';
+  let flash = 0, mood = 'grumpy', power = 0.3;
   g.userData.hit = () => { flash = 1; };
+  g.userData.setPower = (k) => { power = k; };
   g.userData.setMood = (m) => { mood = m; };
   g.userData.tick = (dt, t) => {
     head.rotation.y = Math.sin(t * 0.7) * 0.25;
     cape.rotation.z = Math.sin(t * 1.3) * 0.05;
     core.rotation.y += dt * 2;
     flash = Math.max(0, flash - dt * 2.5);
-    ice.emissiveIntensity = 2.6 + flash * 6 + (mood === 'laugh' ? Math.sin(t * 20) * 1.2 : 0);
-    shield.material.opacity = 0.12 + flash * 0.4;
+    ice.emissiveIntensity = 2 + power * 3 + flash * 6 + (mood === 'laugh' ? Math.sin(t * 20) * 1.2 : 0);
+    shield.material.opacity = 0.06 + power * 0.18 + flash * 0.4;
+    aura.scale.setScalar(3.5 + power * 4);
     brow.rotation.z = mood === 'hurt' ? 0.25 : 0;
   };
   return g;
@@ -204,6 +206,18 @@ export function buildArena() {
   for (const x of [-2.1, 2.1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 22), neon(CYAN, 1.6)); e.position.set(x, 0.03, -4); lane.add(e); }
   const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 0.08, 32), neon(ORANGE, 1)); pad.position.set(0, 0.04, 6); lane.add(pad);
   const target = makeTarget(); lane.add(target);
+  // distance ruler: a tick every metre from the launch pad, numbers every 2 m
+  const laneRuler = new THREE.Group(); lane.add(laneRuler);
+  const tickM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
+  for (let m = 1; m <= 21; m++) {
+    const big = m % 2 === 0;
+    const t = new THREE.Mesh(new THREE.PlaneGeometry(big ? 0.7 : 0.35, 0.06), tickM); t.rotation.x = -Math.PI / 2;
+    for (const x of [-1.75, 1.75]) { const c = t.clone(); c.position.set(x + (x < 0 ? -0.15 : 0.15) * (big ? 0 : 1), 0.025, 6 - m); laneRuler.add(c); }
+    if (big) { const n = textPlane(m + ' m', { size: 90, w: 256, h: 128, pw: 0.9, color: '#ffffff' }); n.rotation.x = -Math.PI / 2; n.position.set(2.75, 0.03, 6 - m); n.material.opacity = 0.85; laneRuler.add(n); }
+  }
+  S.props.laneRuler = laneRuler;
+  const SURF = { normal: [0x1d2a44, 0.7, 0], ice: [0xa9e6ff, 0.05, 0.6], wood: [0x8a5a2b, 0.6, 0], carpet: [0x8c1d3a, 1, 0] };
+  S.setLaneSurface = (k) => { const [c, r, m] = SURF[k] || SURF.normal; laneM.material.color.set(c); laneM.material.roughness = r; laneM.material.metalness = m; laneM.material.opacity = k === 'ice' ? 0.75 : 0.92; };
   S.props.lane = lane; S.props.target = target;
 
   // the training ball (used by several activities)
@@ -318,6 +332,7 @@ export function buildArena() {
 
   S.update = (dt, t) => {
     if (S.tick) S.tick(dt, t);
+    if (S.extraTick) S.extraTick(dt, t);
     target.children[5].material.opacity = 0.35 + Math.sin(t * 3) * 0.2;
     zone.material.opacity = 0.45 + Math.sin(t * 4) * 0.25;
     fieldM.uniforms.t.value = t;

@@ -12,8 +12,8 @@ questions, then a boss fight against that mission's villain. Each finished missi
 | # | Mission | Pages | What the player does (planned) | Villain |
 |---|---------|-------|------|---------|
 | 1 | **Gauntlet Training** (built) | 134, 142 | Launch a ball at rings with a catapult drag (bigger force, bigger speed), swipe rolling balls into a goal (change of direction), hold a push to stop a runaway boulder before it smashes the trophy (stop motion), stretch a spring to a force in newtons and squeeze a bottle into a zone (change of shape), then 8 jobs against a closing Freeze Field: pick the right move and the effect. Units dyne and newton. | Baron Still |
-| 2 | Invisible Hands | 135 to 136 | Sort contact and at-a-distance forces; charge a comb and lift paper bits; fish iron pins with a magnet; power a frog's leap (muscular force); drop coins and convert kgf to newtons (1 kgf = 9.8 N). | Madam Magneta |
-| 3 | Grip Wars | 136 | Roll a ball and swing a swing on surfaces from ice to carpet; pull a block flat and on its end with a spring balance to discover that friction does not depend on area. | Countess Slick |
+| 2 | **Invisible Hands** (built) | 135 to 136, 139 | Power a frog's leap to exact lily pads (muscular force); scrub a comb to charge it and lift paper bits (static electricity); sort iron from non-iron on a magnet crane; drop coins in the gravity vault and crack kgf-to-newton codes against the clock (1 kgf = 9.8 N); then 8 timed scanner events: contact or at a distance, and which force. | Madam Magneta |
+| 3 | **Grip Wars** (built) | 136 | Keep a swing going against air friction with well-timed pushes; push pucks across ice, wood, carpet and sandpaper with the same force, then calculate the force to stop on target rings; pull a block flat, on its end and on sandpaper with a spring balance (area does not matter, roughness does); then 8 timed oil-slick situations: more friction or less, and the fix. | Countess Slick |
 | 4 | Roll, Slide, Stick | 137 | Hold a crate still on a ramp (static), slide skis (sliding), shift a heavy load on rollers (rolling); rank rolling < sliding < static. | Countess Slick |
 | 5 | Friction Fixers | 138 | Design tyres with treads and spiked shoes, oil a squeaking machine, fit ball bearings, sprinkle talc on a carrom board, race a streamlined submarine, and watch a meteor burn up from friction heat. Wear and tear and wasted fuel. | The Grinder |
 | 6 | Weigh Station | 139 | Calibrate a spring balance (Robert Hooke), weigh a stone in air and in water (upthrust), travel from the Equator to the pole and watch weight change, W = mg, and 98 N = 10 kgf. Huygens and the pendulum clock. | Heavy Hector |
@@ -23,7 +23,7 @@ questions, then a boss fight against that mission's villain. Each finished missi
 
 ### Where each exercise question is covered
 
-**Exercise 1 (page 140):** Q1 in Mission 1 · Q2 in Mission 2 · Q3 in Mission 3 · Q4 in Mission 4 · Q5, Q6, Q7 (i) talc and (ii) spikes, Q8, Q9 in Mission 5 · Q7 (iii) rollers in Mission 4 · Q10, Q11 in Mission 6 · Q12 fill-in-the-blanks spread over Missions 2 to 5 where each idea is taught.
+**Exercise 1 (page 140):** Q1 in Mission 1 · Q2 in Mission 2 · Q3 in Mission 3 · Q4 in Mission 4 · Q5, Q6, Q7 (i) talc and (ii) spikes, Q8, Q9 in Mission 5 · Q7 (iii) rollers in Mission 4 · Q10 in Mission 6 · Q11 in Mission 2 · Q12 fill-in-the-blanks: (iv) to (vi) in Mission 2, (i), (ii) and (vii) in Mission 3, the rest in Missions 4 and 5.
 
 **Exercise 2 (page 143):** Q1 in Mission 6 · Q2 in Mission 7 · Q3 in Mission 8 · Q4 (i) to (iii) and (vii) in Mission 2, (iv) in Mission 6, (v) in Mission 3, (vi) in Mission 1, (viii) to (x) in Mission 7 · Q5 and Q6 in Mission 8.
 
@@ -35,10 +35,22 @@ questions, then a boss fight against that mission's villain. Each finished missi
 - **Training 4, Shape Lab:** drag a spring's handle to a force in newtons (2 cm per newton), then hold *Squeeze* to press a bottle into the green zone without crushing it.
 - **Training 5, Freeze Field:** a countdown (120 s in Learn, 90 s in Challenge). Eight jobs from page 134: choose the gauntlet move, then what the force does. Each wrong pick costs 8 seconds.
 - **Questions:** 14 (typed, multiple choice, true or false, select all, sort, order), including a detective case, a spot-the-mistake and a predict-first, then 2 Think! questions and a hidden bonus for players who get most right first time.
-- **Boss:** Baron Still asks quick questions. Each right answer charges a force bolt that the player aims and fires at him while he moves. Five hits win.
+- **Boss:** see the calculated boss below.
 - **Challenge mode** adds a timer on each question, one try at each target, shorter countdowns and a 60-second rush round.
 
 Typed answers accept small spelling slips, but the game always shows the correct spelling and lists the words to practise at the end. Fill-in blanks are read aloud as "blank".
+
+## Missions 2 and 3 in this build
+Each follows the same shape as Mission 1: a short briefing with the villain, four hands-on training activities (the last one against a closing countdown), 14 questions, 2 Think! questions, a hidden bonus and the boss. Several activities ask for a calculation first, such as "each newton sends the frog 5 cm, how many newtons to reach the pad at 2.5 m?" or "on ice each newton slides the puck 0.8 m, how many newtons for 8.8 m?".
+
+## The calculated boss (all three missions)
+- Each right answer charges one shot. The player then **works out the force** from the rule on screen and sets it on a dial. Too little and the shot falls short; too much and it flies past the villain.
+  - Mission 1: "each newton sends the bolt half a metre", and on some shots a quarter of a metre or a whole metre, with the villain 6 to 15 m away.
+  - Mission 2: the dial is in **kgf**, so the player has to turn kgf into newtons (1 kgf = 9.8 N) before working out the distance.
+  - Mission 3: a sliding puck, and the villain moves between ice, wood and carpet, so the distance for each newton changes with the surface.
+- A metre ruler along the lane shows where each shot landed, so a miss teaches the player how far off they were.
+- **Villain power:** every wrong answer makes the villain bigger and stronger, and so does every miss. Every hit weakens them. If the power bar fills, the villain is too strong: the player chooses **Abort to the Academy** or **Back to training**, which restarts the mission at training so that right answers there and in the questions bring the villain down again.
+- A clock runs the whole fight (3.5 minutes in Learn, 2.5 in Challenge). Five hits win. In Learn mode a Hint button shows the working, at a cost of 20 points.
 
 ## Put it online
 Run your usual publish script from the folder that holds the zip:
@@ -51,7 +63,7 @@ Opening `index.html` by double-clicking does not work, because browsers block th
 
 ## Saving and voices
 - Each player taps their own agent card, so each child keeps separate stars and scores on the same device. Progress is saved in that browser.
-- The characters have recorded voices (made with the free Kokoro text-to-speech model) in the `audio` folder. If a clip cannot load, the browser's own voice reads the line, and captions always show every word. If you change a line in `js/missions/m1-script.js` or a question, that line is read by the browser voice until it is recorded again with `tools/lines.mjs` and `tools/voices.py`.
+- The characters have recorded voices (made with the free Kokoro text-to-speech model) in the `audio` folder. If a clip cannot load, the browser's own voice reads the line, and captions always show every word. If you change a line in a `js/missions/m*-script.js` file or a question, that line is read by the browser voice until it is recorded again with `tools/lines.mjs` and `tools/voices.py`.
 
 ## Credits
 3D engine: three.js (MIT licence, see `js/lib/THREE-LICENSE.txt`). Music and sound effects are generated in code.

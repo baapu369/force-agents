@@ -9,7 +9,9 @@ const S = await import(new URL(`missions/m${n}-script.js`, root));
 const { QUESTIONS } = await import(new URL('data/questions.js', root));
 for (const l of Object.values(S.L)) add(l.who, l.text);
 for (const l of Object.values(S.REACT).flat()) add(l.who, l.text);
-for (const q of S.BOSS || []) add('still', q.q);
+for (const q of S.BOSS || []) add(S.VILLAIN || 'still', q.q);
+for (const l of S.EXTRA || []) add(l.who, l.text);
+for (const e of S.EVENTS || []) add('nudge', e.why);
 for (const j of S.JOBS || []) { if (j.why.move) add('nudge', j.why.move); add('nudge', j.why.effect); }
 for (const q of QUESTIONS[n] || []) { add('cmdr', q.q); add('cmdr', q.explain); }
 add('nudge', 'Right answer! But check your spelling. The correct spelling is on the screen.');
