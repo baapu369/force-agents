@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Force Agents</title>
+<meta name="claude:search" content="Force Agents is a 3D learning game for 12 to 13 year olds on the school chapter Force and Pressure. The player is a new agent at the Force Academy with a Force Gauntlet, and learns by doing: launching a ball, deflecting rolling balls, stopping a runaway boulder, stretching a spring, squeezing a bottle and beating a countdown, then answering puzzle questions and fighting the villain Baron Still.">
+<meta name="description" content="A 3D hands-on game for learning the chapter Force and Pressure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="3D scene"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<div id="loading" class="screen">
+  <div class="logo">Force Agents</div>
+  <p>Powering up the Force Academy…</p>
+  <noscript><p>This game needs JavaScript switched on.</p></noscript>
+</div>
+
+<!-- Title screen -->
+<section id="title" class="screen hidden">
+  <div class="title-card glass">
+    <div class="logo">Force Agents</div>
+    <p class="sub">Force and Pressure · a hands-on agent training game</p>
+    <div class="who">Who's training today?</div>
+    <div class="players" id="players" role="radiogroup" aria-label="Agents"></div>
+    <div class="newpilot hidden" id="newPilot">
+      <label class="field">New agent name
+        <input id="pilotName" type="text" maxlength="20" autocomplete="off" placeholder="Type your name">
+      </label>
+      <div class="row"><button class="btn primary" id="createPilot">Create agent</button><button class="btn ghost" id="cancelAdd">Cancel</button></div>
+    </div>
+    <div class="row small pilottools" id="pilotTools"><button class="linkbtn" id="renamePilot">Rename</button><button class="linkbtn" id="deletePilot">Delete agent</button></div>
+    <div class="modes" role="radiogroup" aria-label="Game mode">
+      <button class="mode" data-mode="learn" role="radio">
+        <b>Learn mode</b><span>No timer on questions. Two tries at each training target. Letter clues are free.</span>
+      </button>
+      <button class="mode" data-mode="challenge" role="radio">
+        <b>Challenge mode</b><span>Points shrink as the clock runs. One try at each target. Shorter countdowns. Rush rounds.</span>
+      </button>
+    </div>
+    <div class="row">
+      <button id="startBtn" class="btn primary big">Enter the Force Academy</button>
+    </div>
+    <div class="row small">
+      <button id="titleSettings" class="btn ghost">Voice and sound settings</button>
+      <button id="resetBtn" class="btn ghost">Reset progress</button>
+    </div>
+  </div>
+</section>
+
+<!-- Hub HUD -->
+<section id="hubHud" class="hidden">
+  <div class="topbar glass">
+    <div class="brand">Force Academy</div>
+    <div class="stat"><span id="hubPilot"></span></div>
+    <div class="stat"><span id="hubMode"></span></div>
+    <div class="stat"><b id="hubScore">0</b> points</div>
+    <div class="spacer"></div>
+    <button class="btn small primary" id="hubMissions">Missions</button>
+    <button class="btn small ghost" id="hubSettings">Settings</button>
+    <button class="btn small ghost" id="hubTitle">Switch agent or mode</button>
+  </div>
+  <div id="hubHint" class="hint glass">Tap a glowing door to start a mission, or open <b>Missions</b>.</div>
+</section>
+
+<!-- Mission HUD -->
+<section id="misHud" class="hidden">
+  <div class="topbar glass">
+    <button class="btn small ghost" id="misExit">Academy</button>
+    <div class="brand" id="misName"></div>
+    <ol class="steps" id="misSteps"></ol>
+    <div class="spacer"></div>
+    <div class="stat"><b id="misScore">0</b> pts</div>
+    <div class="stat streak hidden" id="misStreak"></div>
+    <button class="btn small ghost" id="misMute" aria-label="Sound on or off">Sound on</button>
+    <button class="btn small ghost" id="misSettings">Settings</button>
+  </div>
+</section>
+
+<!-- Main side or bottom panel -->
+<aside id="panel" class="glass hidden" aria-live="polite"></aside>
+
+<!-- Modal layer -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card glass" id="modalCard"></div></div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
