@@ -4,13 +4,13 @@
 // short animated, voiced lesson in the sky, and that lesson is the key to the gate's pressure puzzle.
 import { THREE, flyCam, ease, removeLabels, disposeScene, textPlane, glow } from '../engine.js';
 import { buildArena } from '../scenes/arena.js';
-import { buildDesert, makeAgent, makeCamel, makeHorse, makeTruck, makeTower, makeKnife, GATES, HALF_W, SOFT, PLATE } from '../scenes/desert.js';
+import { buildDesert, makeAgent, makeCamel, makeHorse, makeTruck, makeTower, makeKnife, GATES, GATE_X, ZONES, SOFT, SAND1, ROAD, PLATE, BTN, PADS, padPos } from '../scenes/desert.js';
 import { makeVillain } from '../scenes/villains.js';
 import { sfx, say, stop, registerClips, preloadClips, setMusic, setMusicIntensity } from '../audio.js';
 import { esc } from '../ui.js';
 import { makeKit, allText } from './kit.js';
 import { calcBoss, SHOTS } from './boss.js';
-import { scoreLine, dialHTML, bindDial, fmt } from './act.js';
+import { scoreLine, dialHTML, bindDial, fmt, holdButton, meter, setMeter } from './act.js';
 import { L, REACT, BOSS, EXTRA } from './m8-script.js';
 import { CLIPS } from '../data/voice-m8.js';
 
@@ -18,14 +18,13 @@ let A = null, D = null, V = null, VB = null, AG = null;
 const K = makeKit({ L, REACT });
 const { talk, panelTalk } = K;
 const dbg = (k, v) => { if (window.FA && window.FA.debug) window.FA.debug[k] = v; };
-const BTN = [[4.5, 1.0], [3.5, -12], [0, -31], [-4.5, -60], [4, -74]];
 const ZONE_NAMES = ['Camel Sands', 'Truck Stop', 'Tower Flats', 'Rope Gorge', 'The Vault'];
 const HINTS = [
-  ['The lesson button is beyond the soft sand. Walk onto it and you sink.', 'Camels cross soft sand easily. What is special about their feet?', 'Look near the camel statue for something wide and flat to stand on.'],
-  ['The lesson button is up on the lift. Something here lowers the lift.', 'The yellow plate needs pressure, and pressure is force divided by area.', 'Take off your sand shoes, then stand on the plate. Same weight, smaller area, more pressure.'],
-  ['The lesson button is on the island in the soft sand pond.', 'Put your sand shoes back on to cross the pond.'],
-  ['The lesson button is inside the rope ring.', 'There is a knife lying on the left side of the gorge.', 'A blunt knife will not cut. Find the grindstone on the right and sharpen it.'],
-  ['The lesson button is on top of the dune, and the dune is soft sand.', 'Wear your sand shoes to climb the dune.'],
+  ['The lesson button is hidden behind some rocks. Try walking back, behind where you started.', 'Which animal can cross deep soft sand? Think about the size of its feet.', 'Ride the camel. Then pick up the sand shoes on the far side.'],
+  ['The lesson button is up on the lift. The yellow plate lowers it, but only with enough pressure.', 'Take off your sand shoes and stand on the plate. Same weight, smaller area, more pressure.', 'Which truck spreads its load over more tyre area? Drive that one.'],
+  ['The lesson button is on the island in the soft sand pond. Wear your sand shoes.', 'Which tower spreads its weight over the bigger area? Buy your office there.'],
+  ['There is a knife on the left side of the gorge.', 'Sharpen it at the grindstone. Stop when the pressure is between 3000 and 5000 newtons per square centimetre.', 'Cut the rope with the sharp knife, then press the lesson button.'],
+  ['The lesson button is on top of the dune, and the dune is soft sand. Wear your sand shoes.'],
 ];
 // the gate puzzles: one or more dials each
 const PUZZLES = [
@@ -52,21 +51,21 @@ export default {
     registerClips(CLIPS);
     preloadClips(allText(L, REACT, BOSS).slice(0, 12));
     resetState();
-    [['Camels cross soft sand.\nAgents sink. Why?', 2.6, 8.5], ['The lift answers\nonly to PRESSURE', 1.9, -3.2], ['Spread your weight\nto reach the island', -3.2, -24.5], ['Only a sharp edge\ncuts this rope', -1.4, -55.5], ['The vault speaks\nin DYNES', -3.2, -69]].forEach(([t, x, z]) => D.addSign(t, x, z));
+    [['Two rides. One crosses\ndeep sand. Which?', -7, 15.5], ['The lift answers\nonly to PRESSURE', 9.5, -5.5], ['Which truck can cross\nthe mud road?', 3.5, -9.8], ['Buy an office in\nthe tower that stands', 13, -44.5], ['Only a sharp edge\ncuts this rope', -2.4, -72], ['The vault speaks\nin DYNES', -4, -87]].forEach(([t, x, z]) => D.addSign(t, x, z));
     return () => { setMusicIntensity(1); for (const s of [A, D]) if (s) { s.tick = null; s.extraTick = null; removeLabels(s); disposeScene(s.scene); } A = D = V = VB = AG = null; };
   },
 
   beats: [
     { title: 'Spike escapes', lines: K.lines('b1a', 'b1b', 'b1c'),
-      show: async (ctx) => { ctx.setScene(D); place(0, 12); V.visible = true; V.position.set(0, 1.2, -2); V.userData.setPower(0.5); V.userData.setMood('laugh');
+      show: async (ctx) => { ctx.setScene(D); place(0, 14.5); V.visible = true; V.position.set(0, 1.2, -2); V.userData.setPower(0.5); V.userData.setMood('laugh');
         await ctx.cam([0, 6, 20], [0, 2, -2], 1); sfx.thunder();
         await ctx.tween(4, (k) => { V.position.set(Math.sin(k * 6) * 2, 1.2 + k * 6, -2 - k * 60); V.rotation.y = k * 10; }, ease.inOut); V.visible = false; V.userData.setMood('grumpy'); } },
-    { title: 'How to explore', html: '<ul class="facts"><li><b>Move:</b> arrow keys or W A S D, or tap the sand where you want to go.</li><li><b>Act:</b> when something nearby glows, press the action button or <b>E</b>.</li><li><b>Hint:</b> stuck? Tap Hint.</li><li>Wrong answers at a gate ring <b>Spike\'s alarm</b>: he gets stronger for the final fight.</li></ul>', lines: K.lines('b2a', 'b2b'),
-      show: async (ctx) => { ctx.setScene(D); place(0, 12); await ctx.cam([0, 30, 30], [0, 0, -40], 1.6); await ctx.cam([0, 8.5, 22], [0, 0.8, 10], 1.6); } },
+    { title: 'How to explore', html: '<ul class="facts"><li><b>Move:</b> arrow keys or W A S D, or tap the sand where you want to go.</li><li><b>Act:</b> when something nearby glows, press the action button or <b>E</b>.</li><li><b>Hint:</b> stuck? Tap Hint.</li><li><b>Right moves</b> (the right ride, truck or tower) earn points. <b>Wrong moves</b> cost points and ring <b>Spike\'s alarm</b>, making him stronger for the final fight.</li><li>Some gates show their question on the door: walk onto the pad with the right answer.</li></ul>', lines: K.lines('b2a', 'b2b'),
+      show: async (ctx) => { ctx.setScene(D); place(0, 14.5); await ctx.cam([4, 40, 34], [4, 0, -45], 1.6); await ctx.cam([0, 10, 22.5], [0, 0.8, 12], 1.6); } },
   ],
 
   async flyIn(ctx) { await explore(ctx); },
-  quizScene(ctx) { ctx.setScene(D); place(0, -90); flyCam([0, 7, -78], [0, 1, -92], 1.2); },
+  quizScene(ctx) { ctx.setScene(D); place(2, -104); flyCam([2, 7, -92], [2, 1, -106], 1.2); },
   flair: K.flair,
   bonusLine: L.bonus,
   async boss(ctx, run) {
@@ -82,52 +81,78 @@ export default {
 
 // ======================= state =======================
 let ST = null;
+const WORKING = ['Camel: 6000 ÷ 0.4 = 15,000 N/m².', 'Area needed: 80,000 ÷ 400,000 = 0.2 m². Tyres: 0.2 ÷ 0.02 = 10.', '', 'Pressure: 30 ÷ 0.01 = 3000 N/cm².'];
 function resetState() {
-  ST = { x: 0, z: 12, target: null, keys: new Set(), shoesOwned: false, shoesOn: false, knife: 'none', ropeCut: false, liftDown: false,
-    learned: [false, false, false, false, false], gate: 0, alarms: 0, zoneSeen: -1, busy: true, t: 0, hintI: [0, 0, 0, 0, 0], said: {}, sinkT: 0, near: null, walkT: 0 };
+  ST = { x: 0, z: 11, target: null, keys: new Set(), shoesOwned: false, shoesOn: false, knife: 'none', ropeCut: false, liftDown: false,
+    learned: [false, false, false, false, false], done: [false, false, false, false, true], gate: 0, alarms: 0, zoneSeen: -1, busy: true, t: 0,
+    hintI: [0, 0, 0, 0, 0], said: {}, sinkT: 0, near: null, walkT: 0, follow: true, padBad: {}, riding: false };
 }
 function place(x, z) { ST.x = x; ST.z = z; AG.position.set(x, 0, z); }
-const zoneOf = (z) => (z > GATES[0] ? 0 : z > GATES[1] ? 1 : z > GATES[2] ? 2 : z > GATES[3] ? 3 : 4);
+const zoneOf = (z) => { for (let i = 0; i < GATES.length; i++) if (z > GATES[i]) return i; return 5; };
 const inRect = (r, x, z, pad = 0) => x > r.x0 - pad && x < r.x1 + pad && z > r.z0 - pad && z < r.z1 + pad;
 const once = (k, fn) => { if (!ST.said[k]) { ST.said[k] = true; fn(); } };
 const sayL = (k) => { const l = L[k]; return say(l.text, { who: l.who }); };
+const lose = (ctx, pts) => { ctx.run.score = Math.max(0, ctx.run.score - pts); ctx.run.onScore && ctx.run.onScore(ctx.run); ST.alarms++; };
 
 // circle obstacles
 function obstacles() {
-  const o = [[-4.5, 9.5, 1.3], [-3.6, -9.5, 2.0], [4.6, -12, 0.4], [-4.5, -38, 1.4], [4.5, -39, 2.0], [4.6, -52, 0.9]];
+  const o = [[D ? D.camel.position.x : -4.5, D ? D.camel.position.z : 11.8, 1.2], [D ? D.horse.position.x : 4, D ? D.horse.position.z : 11.8, 1.1], [4.6, 15.6, 1.3], [7.6, 15.2, 1.3], [12.1, -12.5, 0.4], [11.5, -51.5, 1.2], [16.5, -51.5, 2.0], [6.4, -68, 0.9]];
+  if (D) D.trucks.forEach(t => { o.push([t.position.x, t.position.z + 0.9, 1.1], [t.position.x, t.position.z - 0.9, 1.1]); });
   BTN.forEach(([x, z], i) => { if (i !== 1 || ST.liftDown) o.push([x, z, 0.45]); });
   return o;
 }
 function blocked(x, z) {
-  if (Math.abs(x) > HALF_W - 0.4 || z > 15.2 || z < -94) return 'wall';
-  if (ST.gate < 5 && z < GATES[ST.gate] + 0.7) return 'gate';
+  if (z > 18.2 || z < -110) return 'wall';
+  for (let i = 0; i < GATES.length; i++) {
+    if (Math.abs(z - GATES[i]) < 0.9) {
+      if (Math.abs(x - GATE_X[i]) > 3.2) return 'wall';
+      if (ST.gate <= i) return 'gate';
+      return null;
+    }
+  }
+  const Z = ZONES[zoneOf(z)];
+  if (Math.abs(x - Z.cx) > Z.hw - 0.4) return 'wall';
   for (const [ox, oz, r] of obstacles()) if (Math.hypot(x - ox, z - oz) < r + 0.35) return 'thing';
-  if (!ST.ropeCut) { const d = Math.hypot(x + 4.5, z + 60), d0 = Math.hypot(ST.x + 4.5, ST.z + 60); if ((d < 1.6) !== (d0 < 1.6) || Math.abs(d - 1.6) < 0.3) return 'rope'; }
+  if (!ST.ropeCut) { const [rx, rz] = BTN[3]; const d = Math.hypot(x - rx, z - rz), d0 = Math.hypot(ST.x - rx, ST.z - rz); if ((d < 1.6) !== (d0 < 1.6) || Math.abs(d - 1.6) < 0.3) return 'rope'; }
+  if (inRect(ROAD, x, z)) return 'road';
+  if (!ST.shoesOn && inRect(SAND1, x, z)) return 'soft';
   if (!ST.shoesOn && SOFT.some(r => inRect(r, x, z))) return 'soft';
   return null;
 }
 
-// what the agent can act on right now: { label, act } or null, plus a passive hint
+// what the agent can act on right now: { label, act } or { hint } or null
 function nearby() {
   const { x, z } = ST, g = ST.gate;
-  const zone = zoneOf(z);
-  // lesson button of this zone
+  const zone = Math.min(4, zoneOf(z));
   const [bx, bz] = BTN[zone];
   if (!ST.learned[zone] && Math.hypot(x - bx, z - bz) < 1.7) {
     if (zone === 1 && !ST.liftDown) return { hint: 'The button is high up on the lift, out of reach.' };
     return { label: 'Press the lesson button', act: (ctx) => playLesson(ctx, zone) };
   }
-  // gate of this zone
-  if (g === zone && g < 5 && Math.abs(z - GATES[g]) < 3.2 && Math.abs(x) < 4.6) {
-    if (!ST.learned[g]) return { label: 'Try the gate', act: async () => { sfx.wrong(); await sayL('needLesson'); } };
-    return { label: g === 4 ? 'Open the vault' : 'Open the gate', act: (ctx) => gatePuzzle(ctx, g) };
+  if (zone === 0 && !ST.done[0]) {
+    if (Math.hypot(x + 4.5, z - 11.8) < 2.3) return { label: 'Ride the camel', act: (ctx) => ride(ctx, 'camel') };
+    if (Math.hypot(x - 4, z - 11.8) < 2.3) return { label: 'Ride the horse', act: (ctx) => ride(ctx, 'horse') };
+  }
+  if (zone === 1 && !ST.done[1]) {
+    const names = ['Drive the red truck (4 thin tyres)', 'Drive the blue truck (broad double wheels)'];
+    for (let i = 0; i < 2; i++) { const t = D.trucks[i]; if (Math.hypot(x - t.position.x, z - t.position.z) < 3.0) return { label: names[i], act: (ctx) => drive(ctx, i) }; }
+  }
+  if (zone === 2 && !ST.done[2]) {
+    for (let i = 0; i < 2; i++) { const t = D.towers[i]; if (!t.userData.sunk && Math.hypot(x - t.position.x, z - (t.position.z + 2.7)) < 1.8) return { label: `Buy an office in Tower ${i ? 'B' : 'A'}`, act: (ctx) => buyOffice(ctx, i) }; }
   }
   if (zone === 3) {
-    if (ST.knife === 'blunt' && Math.hypot(x - 4.6, z + 52) < 1.9) return { label: 'Sharpen the knife', act: sharpen };
-    if (!ST.ropeCut && Math.abs(Math.hypot(x + 4.5, z + 60) - 1.6) < 1.0) {
+    if (ST.knife === 'blunt' && Math.hypot(x - 6.4, z + 68) < 1.9) return { label: 'Sharpen the knife', act: sharpen };
+    const [rx, rz] = BTN[3];
+    if (!ST.ropeCut && Math.abs(Math.hypot(x - rx, z - rz) - 1.6) < 1.0) {
       if (ST.knife === 'none') return { hint: 'A strong rope. You need something to cut it with.' };
       return { label: 'Cut the rope', act: cutRope };
     }
+  }
+  // dial gates (3 and the vault)
+  if ((g === 2 || g === 4) && zone === g && Math.abs(z - GATES[g]) < 3.2 && Math.abs(x - GATE_X[g]) < 4.6) {
+    if (!ST.learned[g]) return { label: 'Try the gate', act: async () => { sfx.wrong(); await sayL('needLesson'); } };
+    if (!ST.done[g]) return { label: 'Try the gate', act: async () => { sfx.wrong(); await sayL('needAct'); } };
+    return { label: g === 4 ? 'Open the vault' : 'Open the gate', act: (ctx) => gatePuzzle(ctx, g) };
   }
   return null;
 }
@@ -135,13 +160,15 @@ function nearby() {
 // ======================= exploring =======================
 function explore(ctx) {
   return new Promise((resolve, reject) => {
-    ctx.setScene(D); place(0, 12); ST.busy = false; ST.target = null;
-    setMusic('tense'); setMusicIntensity(1);
-    let pending = null, panelShown = false, finished = false;
+    ctx.setScene(D); place(0, 14.5); ST.busy = false; ST.target = null; V.visible = false;
+    setMusic('desert'); setMusicIntensity(1);
+    let finished = false;
     const objective = () => {
       const g = ST.gate, zone = Math.min(4, g);
       if (g >= 5) return 'Spike is escaping!';
-      return ST.learned[zone] ? `Open ${zone === 4 ? 'the vault' : `gate ${zone + 1}`}` : `Find the lesson button in ${ZONE_NAMES[zone]}`;
+      if (!ST.learned[zone]) return `Find the lesson button in ${ZONE_NAMES[zone]}`;
+      if (!ST.done[zone]) return ['Ride across the deep sand', 'Drive a truck across the mud road', 'Buy an office in the safe tower', 'Cut the rope', ''][zone];
+      return PADS[zone] ? `Read gate ${zone + 1} and step on the right answer` : zone === 4 ? 'Open the vault' : `Open gate ${zone + 1}`;
     };
     const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
     const drawPanel = () => {
@@ -156,19 +183,19 @@ function explore(ctx) {
       p.querySelector('#hintBtn').addEventListener('click', () => giveHint(ctx));
       p.querySelector('#actBtn').addEventListener('click', doAct);
       const sb = p.querySelector('#shoeBtn'); if (sb) sb.addEventListener('click', toggleShoes);
-      panelShown = true; lastLabel = undefined;
+      lastLabel = undefined;
     };
     const msg = (t) => { const e = document.getElementById('exMsg'); if (e) e.textContent = t || ''; };
     const toggleShoes = () => {
       if (!ST.shoesOwned || ST.busy) return;
-      if (ST.shoesOn && SOFT.some(r => inRect(r, ST.x, ST.z))) { msg('Not here! You would sink. Step off the soft sand first.'); return; }
+      if (ST.shoesOn && (SOFT.some(r => inRect(r, ST.x, ST.z)) || inRect(SAND1, ST.x, ST.z))) { msg('Not here! You would sink. Step off the soft sand first.'); return; }
       ST.shoesOn = !ST.shoesOn; AG.userData.boards.visible = ST.shoesOn; sfx.click(); sayL(ST.shoesOn ? 'shoesOn' : 'shoesOff'); drawPanel();
     };
-    const doAct = () => { if (ST.busy || !ST.near || !ST.near.act) return; const it = ST.near; ST.busy = true; ST.target = null; run(it); };
-    async function run(it) {
-      try { await it.act(ctx); ctx.check(); }
+    const doAct = () => { if (ST.busy || !ST.near || !ST.near.act) return; const it = ST.near; ST.busy = true; ST.target = null; run(it.act); };
+    async function run(fn) {
+      try { await fn(ctx); ctx.check(); }
       catch (e) { cleanup(); reject(e); return; }
-      ST.busy = false;
+      ST.busy = false; ST.follow = true;
       if (ST.gate >= 5) { finish(); return; }
       drawPanel();
     }
@@ -182,34 +209,56 @@ function explore(ctx) {
     addEventListener('keydown', kd); addEventListener('keyup', ku);
     D.ground.userData.onPick = (hit) => { if (!ST.busy) { ST.target = { x: hit.point.x, z: hit.point.z }; sfx.click(); } };
     D.buttons.forEach((b, i) => { b.userData.onPick = () => { if (!ST.busy) ST.target = { x: BTN[i][0], z: BTN[i][1] + 1.0 }; }; });
-    D.gates.forEach((g, i) => { g.userData.onPick = () => { if (!ST.busy) ST.target = { x: 0, z: GATES[i] + 1.4 }; }; });
+    D.gates.forEach((g, i) => { g.userData.onPick = () => { if (!ST.busy) ST.target = { x: GATE_X[i], z: GATES[i] + 1.4 }; }; });
+    Object.entries(D.pads).forEach(([gi, list]) => list.forEach((p, k) => { p.userData.onPick = () => { if (!ST.busy) { const [px, pz] = padPos(+gi, k); ST.target = { x: px, z: pz }; } }; }));
     const abortCheck = setInterval(() => { try { ctx.check(); } catch (e) { cleanup(); reject(e); } }, 300);
-    function cleanup() { clearInterval(abortCheck); removeEventListener('keydown', kd); removeEventListener('keyup', ku); D && (D.tick = null); if (D) { D.ground.userData.onPick = null; } }
+    function cleanup() { clearInterval(abortCheck); removeEventListener('keydown', kd); removeEventListener('keyup', ku); if (D) { D.tick = null; D.ground.userData.onPick = null; } }
     function finish() { if (finished) return; finished = true; cleanup(); resolve(); }
-    // test hooks
     window.FA && Object.assign(window.FA.debug, {
       walkTo: (x, z) => { ST.target = { x, z }; }, act: () => doAct(), shoes: (on) => { if (ST.shoesOn !== on) toggleShoes(); },
-      exNext: () => solver(),
+      exNext: () => solver(), place: (x, z) => place(x, z), knife: (k) => { ST.knife = k; AG.userData.setKnife(k); },
     });
     drawPanel();
     D.tick = (dt, t) => {
       if (finished) return;
       const h = Math.min(dt, 0.05);
+      AG.userData.knifeTick(t);
+      if (ST.follow) {
+        flyCam([ST.x, 10, ST.z + 8], [ST.x, 0.8, ST.z - 2.5], 0);
+        D.sun.position.set(ST.x + 10, 22, ST.z + 12); D.sun.target.position.set(ST.x, 0, ST.z - 3);
+      }
+      // a gate the agent has just walked through fades, so it never hides the agent or what is near them
+      D.gates.forEach((g, i) => { const near = ST.z < GATES[i] + 0.5 && ST.z > GATES[i] - 12; const m = g.userData.stone; m.opacity += ((near ? 0.22 : 1) - m.opacity) * Math.min(1, h * 6); m.depthWrite = m.opacity > 0.95; (D.gateRocks[i] || []).forEach(r => { r.material.opacity = m.opacity; r.material.depthWrite = m.depthWrite; }); });
       if (!ST.busy) ST.t += h;
       const te = document.getElementById('exT'); if (te) te.textContent = mmss(ST.t);
-      dbg('ex', { x: ST.x, z: ST.z, gate: ST.gate, busy: ST.busy, near: ST.near && ST.near.label, learned: ST.learned.slice(), shoesOn: ST.shoesOn });
+      dbg('ex', { x: ST.x, z: ST.z, gate: ST.gate, busy: ST.busy, near: ST.near && ST.near.label, learned: ST.learned.slice(), done: ST.done.slice(), shoesOn: ST.shoesOn });
       if (ST.busy) return;
       // input
       let ix = 0, iz = 0; const K2 = ST.keys;
       if (K2.has('arrowleft') || K2.has('a')) ix -= 1; if (K2.has('arrowright') || K2.has('d')) ix += 1;
       if (K2.has('arrowup') || K2.has('w')) iz -= 1; if (K2.has('arrowdown') || K2.has('s')) iz += 1;
       if (ix || iz) ST.target = null;
-      else if (ST.target) { const dx = ST.target.x - ST.x, dz = ST.target.z - ST.z, d = Math.hypot(dx, dz); if (d < 0.15) ST.target = null; else { ix = dx / d; iz = dz / d; } }
+      else if (ST.target) {
+        // a target beyond a gate: walk through the gate opening first
+        let tx = ST.target.x, tz = ST.target.z;
+        const north = tz < ST.z;
+        const cands = GATES.map((gz, gi) => ({ gz, gi })).filter(({ gz }) => north ? (gz > tz && gz < ST.z + 1.3) : (gz < tz && gz > ST.z - 1.3));
+        if (cands.length) {
+          const { gz, gi } = north ? cands.reduce((a, b) => (b.gz > a.gz ? b : a)) : cands.reduce((a, b) => (b.gz < a.gz ? b : a));
+          const sd = north ? 1 : -1;
+          if (ST.gate > gi) {
+            if ((ST.z - gz) * sd > 1.3) { tx = GATE_X[gi]; tz = gz + sd * 1.2; }
+            else { tx = GATE_X[gi]; tz = gz - sd * 1.4; }
+          }
+        }
+        const dx = tx - ST.x, dz = tz - ST.z, d = Math.hypot(dx, dz);
+        if (d < 0.15 && tx === ST.target.x && tz === ST.target.z) ST.target = null; else if (d >= 0.05) { ix = dx / d; iz = dz / d; }
+      }
       const len = Math.hypot(ix, iz);
       let moving = false;
       if (len > 0) {
         ix /= len; iz /= len;
-        const sp = 4.4 * h;
+        const sp = 4.6 * h;
         const rot = (a) => [(ix * Math.cos(a) - iz * Math.sin(a)) * sp, (ix * Math.sin(a) + iz * Math.cos(a)) * sp];
         const tries = [[ix * sp, iz * sp], [ix * sp, 0], [0, iz * sp], rot(0.7), rot(-0.7), rot(1.3), rot(-1.3), rot(1.62), rot(-1.62)];
         let why = null;
@@ -220,8 +269,10 @@ function explore(ctx) {
           why = why || b;
         }
         if (!moving) {
-          if (why === 'soft') { ST.sinkT = 0.6; if (performance.now() - (ST.said.sinkAt || 0) > 6000) { ST.said.sinkAt = performance.now(); sayL('sink'); msg('You sink! Too much pressure on soft sand.'); sfx.puff(); } }
-          if (why === 'gate' && performance.now() - (ST.said.gateAt || 0) > 5000) { ST.said.gateAt = performance.now(); msg('A sealed gate. Solve its lock to pass.'); }
+          const now = performance.now();
+          if (why === 'soft') { ST.sinkT = 0.6; if (now - (ST.said.sinkAt || 0) > 6000) { ST.said.sinkAt = now; sayL('sink'); msg('You sink! Too much pressure on soft sand.'); sfx.puff(); } }
+          if (why === 'road' && now - (ST.said.roadAt || 0) > 6000) { ST.said.roadAt = now; sayL('road'); msg('The mud road is too deep to walk. You need a truck.'); }
+          if (why === 'gate' && now - (ST.said.gateAt || 0) > 5000) { ST.said.gateAt = now; msg('A sealed gate.'); }
           if (why === 'rope') msg('A rope barrier. Only a sharp edge can cut it.');
           if (ST.target && why) { ST.walkT += h; if (ST.walkT > 1.2) { ST.target = null; ST.walkT = 0; } }
         } else ST.walkT = 0;
@@ -229,21 +280,28 @@ function explore(ctx) {
       }
       ST.sinkT = Math.max(0, ST.sinkT - h);
       const bob = moving ? Math.abs(Math.sin(t * 10)) * 0.08 : 0;
-      const dd = 1 - ((ST.x - 4) / 2.55) ** 2 - ((ST.z + 74) / 3.6) ** 2;
+      const [dx5, dz5] = BTN[4]; const dd = 1 - ((ST.x - dx5) / 2.55) ** 2 - ((ST.z - dz5) / 3.6) ** 2;
       AG.position.set(ST.x, bob - ST.sinkT * 0.5 + (dd > 0 ? 1.05 * Math.sqrt(dd) : 0), ST.z);
       AG.userData.feet.forEach((f, i) => { f.position.z = -0.04 + (moving ? Math.sin(t * 10 + i * Math.PI) * 0.15 : 0); });
-      flyCam([ST.x * 0.6, 10, ST.z + 8], [ST.x * 0.8, 0.8, ST.z - 2.5], 0);
-      D.sun.position.set(ST.x + 10, 22, ST.z + 12); D.sun.target.position.set(ST.x, 0, ST.z - 3);
       // passive events
-      if (!ST.shoesOwned && Math.hypot(ST.x + 5.2, ST.z - 6.8) < 1.1) { ST.shoesOwned = true; ST.shoesOn = true; AG.userData.boards.visible = true; D.shoesItem.visible = false; sfx.coin(); sayL('shoesGot'); drawPanel(); }
-      if (ST.shoesOn && ST.z < 2.4 && ST.z > 0) once('crossed', () => { sayL('crossed'); ctx.award(30); });
+      if (!ST.shoesOwned && Math.hypot(ST.x + 6.2, ST.z - 3.0) < 1.2) { ST.shoesOwned = true; ST.shoesOn = true; AG.userData.boards.visible = true; D.shoesItem.visible = false; sfx.coin(); sayL('shoesGot'); drawPanel(); }
       if (!ST.liftDown && inRect(PLATE, ST.x, ST.z)) {
         if (ST.shoesOn) { if (performance.now() - (ST.said.plateAt || 0) > 6000) { ST.said.plateAt = performance.now(); sayL('plateShoes'); msg('The plate does not click.'); } }
         else { ST.liftDown = true; D.plate.material.color.set(0x4be3a0); sfx.clunk(); sayL('plateOn'); ctx.award(30); ctx.tween(2, (k) => D && D.setLift(k), ease.inOut); }
       }
-      if (ST.knife === 'none' && Math.hypot(ST.x + 4, ST.z + 48.5) < 1.1) { ST.knife = 'blunt'; D.knifeItem.visible = false; D.knifeGlow.visible = false; sfx.coin(); sayL('knifeGot'); drawPanel(); }
+      if (ST.knife === 'none' && Math.hypot(ST.x + 1.8, ST.z + 64) < 1.2) { ST.knife = 'blunt'; AG.userData.setKnife('blunt'); D.knifeItem.visible = false; D.knifeGlow.visible = false; sfx.coin(); sayL('knifeGot'); drawPanel(); }
       const zone = zoneOf(ST.z);
-      if (zone > ST.zoneSeen) { ST.zoneSeen = zone; sayL(`z${zone + 1}`); }
+      if (zone > ST.zoneSeen && zone < 5) { ST.zoneSeen = zone; sayL(`z${zone + 1}`); drawPanel(); }
+      // answer pads in front of a gate
+      const g = ST.gate;
+      if (PADS[g]) for (let k = 0; k < 3; k++) {
+        const [px, pz] = padPos(g, k);
+        if (Math.hypot(ST.x - px, ST.z - pz) < 1.0) {
+          const now = performance.now();
+          if (!ST.learned[g] || !ST.done[g]) { if (now - (ST.said.padAt || 0) > 5000) { ST.said.padAt = now; sayL(ST.learned[g] ? 'needAct' : 'needLesson'); msg(ST.learned[g] ? 'Finish this zone\'s job first.' : 'Find this zone\'s lesson button first.'); } }
+          else if (!ST.padBad[`${g}-${k}`]) { ST.busy = true; ST.target = null; run((c) => padAnswer(c, g, k)); return; }
+        }
+      }
       // what is nearby
       ST.near = nearby();
       const lab = ST.near && ST.near.label;
@@ -259,41 +317,170 @@ function explore(ctx) {
 function giveHint(ctx) {
   const zone = Math.min(4, ST.gate);
   const list = HINTS[zone];
-  // after the lesson, the hint is about the gate
-  const text = ST.learned[zone] ? 'Walk to the gate and use what the lesson taught you. The working is: pressure = force ÷ area.' : list[Math.min(ST.hintI[zone], list.length - 1)];
-  if (!ST.learned[zone]) ST.hintI[zone]++;
+  const text = ST.learned[zone] && ST.done[zone] ? 'Use what the lesson taught you at the gate. Pressure = force ÷ area.' : list[Math.min(ST.hintI[zone], list.length - 1)];
+  if (!(ST.learned[zone] && ST.done[zone])) ST.hintI[zone]++;
   if (ctx.challenge) { ctx.run.score = Math.max(0, ctx.run.score - 20); ctx.run.onScore && ctx.run.onScore(ctx.run); }
   const e = document.getElementById('exMsg'); if (e) e.textContent = text;
   say(text, { who: 'nudge' });
 }
+const awardMsg = (ctx, good, pts) => { const e = document.getElementById('exMsg'); if (e) e.textContent = good ? `Right move! +${pts} points.` : `Wrong move! −${pts} points. Spike's alarm rings.`; };
 
+// ======================= actions =======================
+async function ride(ctx, kind) {
+  if (!ST.learned[0]) { sfx.wrong(); await sayL('needLessonRide'); return; }
+  const an = kind === 'camel' ? D.camel : D.horse;
+  const x0 = an.position.x, z0 = an.position.z;
+  AG.userData.boards.visible = false;
+  AG.rotation.y = 0; sfx.whoosh();
+  const legs = an.userData.legs || [];
+  const mount = (k) => { AG.position.set(an.position.x, an.position.y + 1.7 * (kind === 'camel' ? 1.2 : 1.1), an.position.z); ST.x = an.position.x; ST.z = an.position.z; legs.forEach((l, i) => { l.rotation.x = Math.sin(k * 40 + i * 1.6) * 0.4; }); };
+  if (kind === 'camel') {
+    await ctx.tween(4.5, (k) => { an.position.z = z0 - k * 8.6; mount(k); }, ease.inOut);
+    sfx.correct(); ctx.award(100); awardMsg(ctx, true, 100);
+    place(an.position.x - 1.7, an.position.z); ST.done[0] = true;
+    const cz = an.position.z;
+    sayL('rideCamel');
+    await ctx.tween(1.6, (k) => { an.position.x = -4.5 - 2.2 * k; an.position.z = cz + 2.6 * k; an.rotation.y = Math.PI * k; legs.forEach((l, i) => { l.rotation.x = Math.sin(k * 30 + i * 1.6) * 0.4; }); }, ease.inOut);
+  } else {
+    await ctx.tween(2.2, (k) => { an.position.z = z0 - k * 4; mount(k); }, ease.inOut);
+    sfx.puff(); sfx.thunder();
+    await ctx.tween(1.2, (k) => { an.position.y = -0.9 * k; an.rotation.z = Math.sin(k * 14) * 0.06 * k; mount(0); }, ease.out);
+    lose(ctx, 50); awardMsg(ctx, false, 50); sfx.wrong();
+    await sayL('rideHorse');
+    place(x0, z0 + 2.2);
+    await ctx.tween(1, (k) => { an.position.z = z0 - 4 + 4 * k; an.position.y = -0.9 * (1 - k); an.rotation.z = 0; }, ease.inOut);
+  }
+}
+async function drive(ctx, i) {
+  if (!ST.learned[1]) { sfx.wrong(); await sayL('needLessonDrive'); return; }
+  const tr = D.trucks[i]; const x0 = tr.position.x, z0 = tr.position.z;
+  AG.visible = false; sfx.whoosh();
+  ST.follow = true;
+  const follow = () => { ST.x = tr.position.x; ST.z = tr.position.z; };
+  if (i === 1) {
+    await ctx.tween(4, (k) => { tr.position.z = z0 - k * 16; follow(); tr.userData.tyres.forEach(t => (t.rotation.y += 0.3)); }, ease.inOut);
+    sfx.correct(); ctx.award(100); awardMsg(ctx, true, 100); ST.done[1] = true;
+    place(tr.position.x - 2.4, tr.position.z); AG.visible = true;
+    await sayL('driveGood');
+  } else {
+    await ctx.tween(2.2, (k) => { tr.position.z = z0 - k * 6; follow(); }, ease.inOut);
+    sfx.pop(); sfx.puff();
+    await ctx.tween(0.5, (k) => { tr.userData.tyres.forEach(t => { t.scale.set(1, 1, 1 - 0.55 * k); t.position.y = 0.4 - 0.2 * k; }); tr.position.y = -0.25 * k; }, ease.out);
+    lose(ctx, 50); awardMsg(ctx, false, 50); sfx.wrong();
+    await sayL('driveBad');
+    place(x0 - 2.4, z0 + 1.5); AG.visible = true;
+    tr.userData.tyres.forEach(t => { t.scale.set(1, 1, 1); t.position.y = 0.4; }); tr.position.set(x0, 0, z0);
+  }
+}
+async function buyOffice(ctx, i) {
+  if (!ST.learned[2]) { sfx.wrong(); await sayL('needLessonBuy'); return; }
+  const tw = D.towers[i];
+  sfx.coin();
+  if (i === 1) {
+    const key = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.07, 8, 20), new THREE.MeshStandardMaterial({ color: 0xffd400, emissive: 0xffa000, emissiveIntensity: 0.8 }));
+    D.scene.add(key);
+    await ctx.tween(1.6, (k) => { key.position.set(tw.position.x + (ST.x - tw.position.x) * k, 6 - 4.6 * k + Math.sin(k * Math.PI) * 2, tw.position.z + (ST.z - tw.position.z) * k); key.rotation.y = k * 12; }, ease.inOut);
+    D.scene.remove(key);
+    sfx.correct(); ctx.award(100); awardMsg(ctx, true, 100); ST.done[2] = true;
+    await sayL('buyGood');
+  } else {
+    sfx.thunder();
+    await ctx.tween(2.2, (k) => { tw.position.y = -1.1 * k; tw.rotation.z = 0.3 * k * k; }, ease.inOut);
+    tw.userData.sunk = true;
+    lose(ctx, 50); awardMsg(ctx, false, 50); sfx.wrong();
+    await sayL('buyBad');
+  }
+}
 async function sharpen(ctx) {
-  D.grinding = true; sfx.whoosh();
-  for (let i = 0; i < 6; i++) { await ctx.wait(0.25); sfx.tick(); }
-  D.grinding = false; ST.knife = 'sharp'; sfx.coin(); ctx.award(30); await sayL('sharpened');
+  let area = 0.05; const F = 30;
+  const P = () => F / area;
+  const p = ctx.showPanel(`<div class="kicker">Grindstone</div><h2>Sharpen to the right edge</h2>${K.show('sharpenHow')}
+    <div class="rule"><b>Push on the knife: 30 N. The rope needs 3000 N/cm² to cut.</b> Pressure = 30 ÷ edge area. Above 5000 N/cm² the edge is too thin and chips.</div>
+    ${meter('shp', 'Pressure on the edge', '')}<p class="small" id="shpA"></p>`,
+  '<button class="btn primary big" id="shpBtn">Hold to sharpen</button>');
+  talk('sharpenHow');
+  const bar = p.querySelector('#shpB'); if (bar && bar.parentElement) bar.parentElement.style.background = 'linear-gradient(90deg, rgba(255,255,255,.08) 0 50%, rgba(75,227,160,.35) 50% 83.3%, rgba(255,58,58,.3) 83.3% 100%)';
+  const show = () => { setMeter('shp', Math.min(1, P() / 6000), `${fmt(Math.round(P()))} N/cm²`); const a = p.querySelector('#shpA'); if (a) a.textContent = `Edge area: ${area.toFixed(4)} cm²`; };
+  show();
+  let wasHeld = false, result = null;
+  const hb = holdButton(p.querySelector('#shpBtn'), (v) => { if (v) { D.grinding = true; sfx.whoosh(); } else D.grinding = false; });
+  window.FA && (window.FA.debug.sharpenOK = () => { area = 0.0075; wasHeld = true; result = 'check'; });
+  let last = performance.now();
+  try {
+    while (true) {
+      await new Promise(r => requestAnimationFrame(r)); ctx.check();
+      const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (hb.isHeld()) { wasHeld = true; area *= Math.exp(-0.9 * dt); if (Math.random() < 0.3) sfx.tick(); show(); }
+      else if (wasHeld || result) {
+        wasHeld = false; result = null; show();
+        const pr = P();
+        if (pr > 5000) { sfx.wrong(); lose(ctx, 20); await sayL('sharpChip'); area = 0.05; show(); }
+        else if (pr < 3000) { sfx.click(); await sayL('sharpBlunt'); }
+        else break;
+      }
+    }
+  } finally { hb.off(); D.grinding = false; }
+  ST.knife = 'sharp'; AG.userData.setKnife('sharp'); sfx.coin(); ctx.award(60); await sayL('sharpened');
 }
 async function cutRope(ctx) {
   if (ST.knife === 'blunt') { sfx.wrong(); await sayL('bluntFail'); return; }
   sfx.zap();
   await ctx.tween(0.8, (k) => { D.rope.children.forEach((c, i) => { if (c.geometry.type === 'TorusGeometry') { c.position.y = (i % 2 ? 0.5 : 0.95) * (1 - k); c.scale.setScalar(1 + k * 0.2); } }); }, ease.out);
-  D.rope.visible = false; ST.ropeCut = true; ctx.award(30); await sayL('ropeCut');
+  D.rope.visible = false; ST.ropeCut = true; ST.done[3] = true; ctx.award(30); await sayL('ropeCut');
+}
+async function padAnswer(ctx, g, k) {
+  const P = PADS[g];
+  if (k === P.right) {
+    D.setPad(g, k, 'good'); sfx.correct();
+    const first = !Object.keys(ST.padBad).some(x => x.startsWith(`${g}-`));
+    ctx.award(first ? 150 : 80); awardMsg(ctx, true, first ? 150 : 80);
+    await sayL('padRight');
+    await openGate(ctx, g);
+  } else {
+    ST.padBad[`${g}-${k}`] = true; D.setPad(g, k, 'bad'); sfx.wrong(); sfx.thunder();
+    lose(ctx, 30); awardMsg(ctx, false, 30);
+    const e = document.getElementById('exMsg'); if (e) e.textContent = 'Wrong pad! −30 points. Spike\'s alarm rings. Think about the lesson and try another pad.';
+    await sayL('padWrong');
+    place(ST.x, ST.z + 2.6);
+  }
+}
+async function openGate(ctx, g) {
+  sfx.fanfare();
+  await ctx.tween(1.4, (k) => D.openGate(g, k), ease.inOut);
+  ST.gate = g + 1;
 }
 
 // ======================= solver for the automated test =======================
 function solver() {
-  const g = ST.gate, z = Math.min(4, g);
-  const go = (x, zz, act = false, shoes) => ({ x, z: zz, act, shoes });
-  if (!ST.shoesOwned) return go(-5.2, 6.8);
-  if (g === 0) return ST.learned[0] ? go(0, GATES[0] + 1.4, true, true) : go(4.5, 2.0, true, true);
-  if (g === 1) { if (!ST.liftDown) return go(0, -6, false, false); return ST.learned[1] ? go(0, GATES[1] + 1.4, true, false) : go(3.5, -11, true, false); }
-  if (g === 2) return ST.learned[2] ? go(0, GATES[2] + 1.4, true, true) : go(0, -30, true, true);
-  if (g === 3) {
-    if (ST.knife === 'none') return go(-4, -48.5);
-    if (ST.knife === 'blunt') return go(3.6, -51.6, true);
-    if (!ST.ropeCut) return go(-2.3, -60, true);
-    return ST.learned[3] ? go(0, GATES[3] + 1.4, true) : go(-4.5, -59, true);
+  const g = ST.gate;
+  const go = (x, z, act = false, shoes) => ({ x, z, act, shoes });
+  const pad = (gg) => { const [x, z] = padPos(gg, PADS[gg].right); return go(x, z, false, ST.shoesOn); };
+  if (g === 0) {
+    if (!ST.learned[0]) return go(6.2, 18.1, true);
+    if (!ST.done[0]) return go(-4.5, 13.6, true);
+    if (!ST.shoesOwned) return go(-6.2, 3.0);
+    return pad(0);
   }
-  return ST.learned[4] ? go(0, GATES[4] + 1.4, true, true) : go(4, -73, true, true);
+  if (g === 1) {
+    if (!ST.liftDown) return go(13, -8, false, false);
+    if (!ST.learned[1]) return go(11, -11.4, true, false);
+    if (!ST.done[1]) return go(7, -10.2, true, false);
+    return pad(1);
+  }
+  if (g === 2) {
+    if (!ST.learned[2]) return go(3, -40, true, true);
+    if (!ST.done[2]) return go(16.5, -48.7, true, true);
+    return go(GATE_X[2], GATES[2] + 1.4, true, true);
+  }
+  if (g === 3) {
+    if (ST.knife === 'none') return go(-1.8, -64);
+    if (ST.knife === 'blunt') return go(5.0, -67.2, true);
+    if (!ST.ropeCut) return go(BTN[3][0] + 2.2, BTN[3][1], true);
+    if (!ST.learned[3]) return go(BTN[3][0], BTN[3][1] + 1.1, true);
+    return pad(3);
+  }
+  if (!ST.learned[4]) return go(BTN[4][0], BTN[4][1] + 1.1, true, true);
+  return go(GATE_X[4], GATES[4] + 1.4, true, true);
 }
 
 // ======================= lessons in the sky =======================
@@ -312,6 +499,7 @@ async function playLesson(ctx, i) {
   sfx.zap(); D.setButtonDone(i);
   const st = stageBase(bx, bz);
   const P0 = st.position;
+  ST.follow = false;
   await flyCam([P0.x, P0.y + 6.5, P0.z + 15], [P0.x, P0.y + 3, P0.z], 1.6);
   const TITLES = ['Camels have large flat feet', 'Broad double wheels', 'Wide foundations', 'Sharp edges and pointed pins', 'Dynes and square centimetres'];
   const NOTES = [
@@ -413,8 +601,9 @@ async function lessonAnim(ctx, st, i) {
 
 // ======================= gate puzzles =======================
 async function gatePuzzle(ctx, g) {
-  const G = GATES[g];
-  await flyCam([0, 4.5, G + 8.5], [0, 2.6, G], 1.0);
+  const G = GATES[g], GX = GATE_X[g];
+  ST.follow = false;
+  await flyCam([GX, 4.5, G + 8.5], [GX, 2.6, G], 1.0);
   const dials = PUZZLES[g];
   let firstTry = true;
   for (let d = 0; d < dials.length; d++) {
@@ -452,18 +641,17 @@ async function gatePuzzle(ctx, g) {
   }
   // open it
   await say(L.right.text, { who: 'nudge' });
-  sfx.fanfare();
-  await ctx.tween(1.4, (k) => D.openGate(g, k), ease.inOut);
-  ST.gate = g + 1;
+  await openGate(ctx, g);
   if (g === 4) await endRun(ctx);
 }
 
 async function endRun(ctx) {
   sayL('vault');
-  V.visible = true; V.scale.setScalar(1); V.position.set(0, 1.4, -95); V.userData.setMood('grumpy'); V.userData.setPower(0.5);
-  await flyCam([0, 5, -80], [0, 2, -95], 1.4);
+  V.visible = true; V.scale.setScalar(1); V.position.set(2, 1.4, -106); V.userData.setMood('grumpy'); V.userData.setPower(0.5);
+  ST.follow = false;
+  await flyCam([2, 5, -92], [2, 2, -106], 1.4);
   await talk('escape');
-  await ctx.tween(2.5, (k) => { V.position.set(Math.sin(k * 9) * 3 * k, 1.4 + k * 14, -95 - k * 30); V.rotation.y = k * 12; }, ease.inOut);
+  await ctx.tween(2.5, (k) => { V.position.set(2 + Math.sin(k * 9) * 3 * k, 1.4 + k * 14, -106 - k * 30); V.rotation.y = k * 12; }, ease.inOut);
   V.visible = false;
   const bonus = Math.max(0, Math.round(((ctx.challenge ? 600 : 900) - ST.t) / 3));
   ctx.award(bonus);

@@ -3,15 +3,36 @@
 import { THREE, mat, glow, canvasTex, textPlane, skyDome, lights } from '../engine.js';
 import { neon, COL } from './arena.js';
 
-export const GATES = [0, -22, -44, -66, -88];
-export const HALF_W = 7;
-// soft sand: no shoes means you sink and cannot cross
-export const SOFT = [
-  { x0: -7, x1: 7, z0: 2.5, z1: 5.5 },        // zone 1: across the whole path
-  { x0: -2.6, x1: 2.6, z0: -34.5, z1: -27.5 }, // zone 3: the island pond
-  { x0: 1.6, x1: 6.4, z0: -77.5, z1: -70.5 },  // zone 5: the high dune
+// Zones, south to north (z falls). Each has its own size and centre, so the path winds and widens.
+export const ZONES = [
+  { z0: 19, z1: -2, cx: 0, hw: 8 },      // 1 Camel Sands
+  { z0: -2, z1: -34, cx: 4, hw: 11 },    // 2 Truck Stop
+  { z0: -34, z1: -58, cx: 8, hw: 12 },   // 3 Tower Flats
+  { z0: -58, z1: -84, cx: 2, hw: 6 },    // 4 Rope Gorge
+  { z0: -84, z1: -100, cx: 2, hw: 9 },   // 5 The Vault
+  { z0: -100, z1: -112, cx: 2, hw: 7 },  // Spike's pad
 ];
-export const PLATE = { x0: -1.1, x1: 1.1, z0: -7.1, z1: -4.9 };
+export const GATES = [-2, -34, -58, -84, -100];
+export const GATE_X = [0, 8, 4, 2, 2];
+export const HALF_W = 8;
+// soft sand: without sand shoes you sink and cannot cross
+export const SOFT = [
+  { x0: 0, x1: 6, z0: -45, z1: -37 },     // zone 3: the island pond
+  { x0: 4.6, x1: 9.4, z0: -93.5, z1: -86.5 }, // zone 5: the high dune
+];
+// zone 1's soft sand band: only a camel crosses it
+export const SAND1 = { x0: -8, x1: 8, z0: 4, z1: 9.5 };
+// zone 2's mud road: only a truck crosses it
+export const ROAD = { x0: -7, x1: 15, z0: -24, z1: -17 };
+export const PLATE = { x0: 11.9, x1: 14.1, z0: -9.1, z1: -6.9 };
+export const BTN = [[6.2, 17.2], [11, -12.5], [3, -41], [2, -77], [7, -90]];
+// answer pads in front of the gates that show their question on the door
+export const PADS = {
+  0: { q: 'CAMEL: 6000 N on 0.4 m²\nPRESSURE = ?', opts: ['1500 N/m²', '15,000 N/m²', '2400 N/m²'], right: 1 },
+  1: { q: 'TRUCK 80,000 N · ROAD LIMIT 400,000 N/m²\nEACH TYRE 0.02 m² · HOW MANY TYRES?', opts: ['4 tyres', '20 tyres', '10 tyres'], right: 2 },
+  3: { q: 'PUSH 30 N on an EDGE of 0.01 cm²\nPRESSURE = ?', opts: ['3000 N/cm²', '300 N/cm²', '0.3 N/cm²'], right: 0 },
+};
+export const padPos = (g, k) => [GATE_X[g] + (k - 1) * 3.4, GATES[g] + 3.4];
 
 const sandTex = (base = '#e2b878', dots = 9000) => canvasTex(512, 512, (g, w, h) => {
   g.fillStyle = base; g.fillRect(0, 0, w, h);
@@ -27,13 +48,15 @@ function rockMesh(s) {
 }
 function gateMesh(big = false) {
   const g = new THREE.Group();
-  const stone = new THREE.MeshStandardMaterial({ color: 0xc28a55, roughness: 0.95, flatShading: true });
+  const stone = new THREE.MeshStandardMaterial({ color: 0xc28a55, roughness: 0.95, flatShading: true, transparent: true, opacity: 1 });
+  g.userData.stone = stone;
   const w = big ? 9 : 7;
   for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.4, big ? 7 : 5.5, 1.6), stone); p.position.set(sx * (w / 2 + 0.7), (big ? 7 : 5.5) / 2, 0); p.castShadow = true; g.add(p); }
   const lintel = new THREE.Mesh(new THREE.BoxGeometry(w + 2.8, 1.1, 1.8), stone); lintel.position.y = big ? 7.4 : 5.9; lintel.castShadow = true; g.add(lintel);
   for (const sx of [-1, 1]) { const wall = new THREE.Mesh(new THREE.BoxGeometry(3, 4, 1.4), stone); wall.position.set(sx * (w / 2 + 2.6), 2, 0); g.add(wall); }
   const door = new THREE.Mesh(new THREE.PlaneGeometry(w, big ? 6.8 : 5.3), new THREE.MeshBasicMaterial({ color: 0xff3ad2, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
   door.position.y = (big ? 6.8 : 5.3) / 2; g.add(door); g.userData.door = door;
+  g.userData.w = w;
   const lock = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.12, 10, 28), neon(0xffd400, 2)); lock.position.set(0, big ? 3.4 : 2.7, 0.2); g.add(lock); g.userData.lock = lock;
   return g;
 }
@@ -48,30 +71,48 @@ function buttonPillar() {
 export function buildDesert() {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xf0b27a);
-  scene.fog = new THREE.Fog(0xf0c08a, 40, 110);
+  scene.fog = new THREE.Fog(0xf0c08a, 40, 120);
   const S = { scene, labels: [], tick: null };
   scene.add(skyDome(0x4a7fd0, 0xffc98a, 300));
-  const L = lights(scene, { sunPos: [10, 22, 12], shadowSize: 22, sun: 2.4, hemi: 0.85, sky: 0xffe2b8, ground: 0x8a5a2a, sunColor: 0xffe0b0 });
+  const L = lights(scene, { sunPos: [10, 22, 12], shadowSize: 24, sun: 2.4, hemi: 0.85, sky: 0xffe2b8, ground: 0x8a5a2a, sunColor: 0xffe0b0 });
   scene.add(L.sun.target); S.sun = L.sun;
   // ground
-  const tex = sandTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(10, 30);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 220), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -40); ground.receiveShadow = true; scene.add(ground); S.ground = ground;
-  // canyon walls
-  for (let z = 16; z > -100; z -= 3.2) for (const sx of [-1, 1]) {
-    const r = rockMesh(2.2 + Math.random() * 1.6); r.position.set(sx * (HALF_W + 2.6 + Math.random() * 1.5), 1 + Math.random() * 2.5, z + Math.random()); r.rotation.set(Math.random() * 3, Math.random() * 3, 0); scene.add(r);
-    if (Math.random() < 0.5) { const r2 = rockMesh(1.6 + Math.random()); r2.position.set(sx * (HALF_W + 4.5), 4.5 + Math.random() * 2, z); scene.add(r2); }
-  }
-  // the start: a back wall
-  for (let x = -8; x <= 8; x += 3) { const r = rockMesh(2.4); r.position.set(x, -0.6, 18); scene.add(r); }
+  const tex = sandTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(16, 36);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 260), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(4, 0, -48); ground.receiveShadow = true; scene.add(ground); S.ground = ground;
+  // canyon walls along each zone, and cross walls either side of each gate
+  const rockAt = (x, z, big = 1) => { const r = rockMesh((2 + Math.random() * 1.4) * big); r.position.set(x, 0.8 + Math.random() * 2, z); r.rotation.set(Math.random() * 3, Math.random() * 3, 0); scene.add(r); return r; };
+  ZONES.forEach((Z) => {
+    for (let z = Z.z0; z > Z.z1 - 0.5; z -= 3) for (const sx of [-1, 1]) {
+      rockAt(Z.cx + sx * (Z.hw + 2.4 + Math.random()), z);
+      if (Math.random() < 0.5) { const r2 = rockMesh(1.5 + Math.random()); r2.position.set(Z.cx + sx * (Z.hw + 4.6), 4.2 + Math.random() * 2, z); scene.add(r2); }
+    }
+  });
+  const gateRocks = []; S.gateRocks = gateRocks;
+  GATES.forEach((gz, i) => {
+    const a = ZONES[i], b = ZONES[i + 1];
+    const lo = Math.min(a.cx - a.hw, b.cx - b.hw) - 3, hi = Math.max(a.cx + a.hw, b.cx + b.hw) + 3;
+    const gw = (i === 4 ? 9 : 7) / 2 + 4.1;
+    const list = [];
+    for (let x = lo; x < GATE_X[i] - gw + 1; x += 2.6) list.push(rockAt(x, gz, 1.05));
+    for (let x = hi; x > GATE_X[i] + gw - 1; x -= 2.6) list.push(rockAt(x, gz, 1.05));
+    list.forEach(r => { r.material.transparent = true; });
+    gateRocks[i] = list;
+  });
+  for (let x = -9; x <= 9; x += 3) { const r = rockMesh(2.4); r.position.set(x, -0.6, 22); scene.add(r); }
   // soft sand patches: darker, rippled
   const softTex = sandTex('#c9935a', 5000);
-  S.soft = SOFT.map(s => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(s.x1 - s.x0, s.z1 - s.z0), new THREE.MeshStandardMaterial({ map: softTex, roughness: 1, color: 0xe8c08a }));
-    m.rotation.x = -Math.PI / 2; m.position.set((s.x0 + s.x1) / 2, 0.02, (s.z0 + s.z1) / 2); m.receiveShadow = true; scene.add(m);
-    const t = label('SOFT SAND', { size: 70, pw: 2.2, w: 768, h: 160, color: '#5a2e08', bg: 'rgba(255,220,170,.0)' }); t.rotation.x = -Math.PI / 2; t.position.set((s.x0 + s.x1) / 2, 0.04, (s.z0 + s.z1) / 2); scene.add(t);
+  const patch = (r, color, text) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(r.x1 - r.x0, r.z1 - r.z0), new THREE.MeshStandardMaterial({ map: softTex, roughness: 1, color }));
+    m.rotation.x = -Math.PI / 2; m.position.set((r.x0 + r.x1) / 2, 0.02, (r.z0 + r.z1) / 2); m.receiveShadow = true; scene.add(m);
+    if (text) { const t = label(text, { size: 70, pw: 3, w: 1024, h: 160, color: '#5a2e08', bg: 'rgba(255,220,170,.0)' }); t.rotation.x = -Math.PI / 2; t.position.set((r.x0 + r.x1) / 2, 0.04, (r.z0 + r.z1) / 2); scene.add(t); }
     return m;
-  });
+  };
+  S.soft = SOFT.map(r => patch(r, 0xe8c08a, 'SOFT SAND'));
+  patch(SAND1, 0xd9a46a, 'DEEP SOFT SAND');
+  const road = patch(ROAD, 0x6a4a2a, '');
+  { const t = label('MUD ROAD · LIMIT 400,000 N/m²', { size: 64, pw: 9, w: 1600, h: 160, color: '#ffe8c0', bg: 'rgba(0,0,0,0)' }); t.rotation.x = -Math.PI / 2; t.position.set((ROAD.x0 + ROAD.x1) / 2, 0.05, (ROAD.z0 + ROAD.z1) / 2); scene.add(t); }
+  road.material.color.set(0x7a5232);
   // signs (hint boards)
   S.addSign = (txt, x, z, ry = 0) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
@@ -79,45 +120,65 @@ export function buildDesert() {
     const t = label(txt, { size: 54, pw: 3, w: 1024, h: 320 }); t.position.set(0, 2.4, 0.1); g.add(t);
     return g;
   };
-  // gates
-  S.gates = GATES.map((z, i) => { const g = gateMesh(i === 4); g.position.set(0, 0, z); scene.add(g); return g; });
-  S.openGate = (i, k) => { const g = S.gates[i]; g.userData.door.material.opacity = 0.55 * (1 - k); g.userData.door.scale.y = Math.max(0.01, 1 - k); g.userData.door.position.y = (i === 4 ? 6.8 : 5.3) / 2 * (1 - k) + 0.01; g.userData.lock.material.color.set(k >= 1 ? 0x4be3a0 : 0xffd400); };
+  // gates, some with their question written on the door, and answer pads in front
+  S.gates = GATES.map((z, i) => { const g = gateMesh(i === 4); g.position.set(GATE_X[i], 0, z); scene.add(g); return g; });
+  S.pads = {};
+  Object.entries(PADS).forEach(([gi, P]) => {
+    gi = +gi; const g = S.gates[gi];
+    const q = textPlane(P.q, { size: 46, w: 1280, h: 300, pw: 6.2, color: '#fff6c8', bg: 'rgba(40,6,40,.88)' }); q.position.set(0, 4.3, 0.12); g.add(q); g.userData.q = q;
+    S.pads[gi] = P.opts.map((t, k) => {
+      const [x, z] = padPos(gi, k);
+      const pg = new THREE.Group(); pg.position.set(x, 0, z); scene.add(pg);
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.1, 0.14, 28), neon(0x38e1ff, 0.7)); disc.position.y = 0.07; pg.add(disc);
+      const tl = textPlane(t, { size: 64, w: 768, h: 180, pw: 2.6, color: '#3a1e05', bg: 'rgba(255,236,200,.95)' }); tl.position.set(0, 1.55, 0); pg.add(tl);
+      pg.userData = { disc, k };
+      return pg;
+    });
+  });
+  S.setPad = (gi, k, state) => { const d = S.pads[gi][k].userData.disc; d.material.color.set(state === 'bad' ? 0xff3a3a : state === 'good' ? 0x4be3a0 : 0x38e1ff); if (d.material.emissive) d.material.emissive.set(d.material.color); };
+  S.openGate = (i, k) => { const g = S.gates[i]; g.userData.door.material.opacity = 0.55 * (1 - k); g.userData.door.scale.y = Math.max(0.01, 1 - k); g.userData.door.position.y = (i === 4 ? 6.8 : 5.3) / 2 * (1 - k) + 0.01; g.userData.lock.material.color.set(k >= 1 ? 0x4be3a0 : 0xffd400); if (g.userData.q) g.userData.q.visible = k < 0.5; if (k >= 1 && S.pads[i]) S.pads[i].forEach(p => (p.visible = false)); };
   // lesson buttons
-  const BTN = [[4.5, 1.0], [3.5, -12], [0, -31], [-4.5, -60], [4, -74]];
   S.buttons = BTN.map(([x, z]) => { const b = buttonPillar(); b.position.set(x, 0, z); scene.add(b); return b; });
   S.setButtonDone = (i) => { const b = S.buttons[i]; b.userData.btn.material.color.set(0x4be3a0); b.userData.btn.material.emissive && b.userData.btn.material.emissive.set(0x4be3a0); b.userData.halo.material.color.set(0x4be3a0); };
 
-  // ---- zone 1: camel statue, sand shoes ----
-  const camel = makeCamel(1.2); camel.position.set(-4.5, 0, 9.5); camel.rotation.y = 0.6; scene.add(camel);
-  const shoes = new THREE.Group(); shoes.position.set(-5.2, 0, 6.8); scene.add(shoes); S.shoesItem = shoes;
+  // ---- zone 1: lesson behind the start, camel and horse to ride over deep sand, sand shoes beyond ----
+  for (const [x, z] of [[4.6, 15.6], [7.6, 15.2]]) { const r = rockMesh(1.5); r.position.set(x, 0.6, z); scene.add(r); }
+  const camel = makeCamel(1.2); camel.position.set(-4.5, 0, 11.8); scene.add(camel); S.camel = camel;
+  const horse = makeHorse(1.25); horse.position.set(4, 0, 11.8); scene.add(horse); S.horse = horse;
+  const shoes = new THREE.Group(); shoes.position.set(-6.2, 0, 3.0); scene.add(shoes); S.shoesItem = shoes;
   for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 1.2), new THREE.MeshStandardMaterial({ color: 0x8a5a2a, roughness: 0.8 })); b.position.set(sx * 0.45, 0.06, 0); b.castShadow = true; shoes.add(b); }
   const sg = glow(0xffd400, 2, 0.5); sg.position.y = 0.4; shoes.add(sg);
-  // ---- zone 2: broken truck, pressure plate, lift ----
-  const truck = makeTruck(false, true); truck.position.set(-3.6, 0, -9.5); truck.rotation.y = 0.3; scene.add(truck);
+  // ---- zone 2: pressure plate and lift, two trucks by the mud road ----
   const plate = new THREE.Mesh(new THREE.BoxGeometry(PLATE.x1 - PLATE.x0, 0.12, PLATE.z1 - PLATE.z0), neon(0xffd400, 0.8)); plate.position.set((PLATE.x0 + PLATE.x1) / 2, 0.06, (PLATE.z0 + PLATE.z1) / 2); scene.add(plate); S.plate = plate;
-  const liftPost = new THREE.Mesh(new THREE.BoxGeometry(0.3, 5, 0.3), mat(0x4a5164, { m: 0.6 })); liftPost.position.set(4.6, 2.5, -12); scene.add(liftPost);
+  const liftPost = new THREE.Mesh(new THREE.BoxGeometry(0.3, 5, 0.3), mat(0x4a5164, { m: 0.6 })); liftPost.position.set(12.1, 2.5, -12.5); scene.add(liftPost);
   const lift = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.2, 1.6), mat(0x8a93a3, { m: 0.7, r: 0.4 })); scene.add(lift); S.lift = lift;
-  S.setLift = (k) => { const y = 4.2 * (1 - k); lift.position.set(3.5, y, -12); S.buttons[1].position.y = y + 0.1; };
+  S.setLift = (k) => { const y = 4.2 * (1 - k); lift.position.set(BTN[1][0], y, BTN[1][1]); S.buttons[1].position.y = y + 0.1; };
   S.setLift(0);
-  // ---- zone 3: two towers ----
-  const t1 = makeTower(false); t1.position.set(-4.5, 0, -38); t1.rotation.z = 0.12; scene.add(t1);
-  const t2 = makeTower(true); t2.position.set(4.5, 0, -39); scene.add(t2);
-  const island = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1, 0.2, 20), new THREE.MeshStandardMaterial({ color: 0xd9a86a, roughness: 1 })); island.position.set(0, 0.1, -31); scene.add(island);
+  const mkLoaded = (broad, x) => { const t = makeTruck(broad); t.position.set(x, 0, -13); t.rotation.y = Math.PI / 2; scene.add(t); const c = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.2, 2.2), new THREE.MeshStandardMaterial({ color: 0xffb21a, roughness: 0.6 })); c.position.set(0.3, 1.05, 0); c.rotation.y = Math.PI / 2; t.add(c); return t; };
+  S.trucks = [mkLoaded(false, 0), mkLoaded(true, 7)];
+  // ---- zone 3: island in a pond, two towers on soft clay ----
+  const island = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1, 0.2, 20), new THREE.MeshStandardMaterial({ color: 0xd9a86a, roughness: 1 })); island.position.set(3, 0.1, -41); scene.add(island);
+  const clay = patch({ x0: 9, x1: 19, z0: -55, z1: -46 }, 0xb98a5a, 'SOFT CLAY');
+  clay.position.y = 0.015;
+  S.towers = [makeTower(false), makeTower(true)];
+  S.towers[0].position.set(11.5, 0, -51.5); S.towers[1].position.set(16.5, 0, -51.5);
+  S.towers.forEach(t => scene.add(t));
+  S.towerDoors = S.towers.map((t, i) => { const fz = t.position.z + (i ? 1.75 : 0.85); const dz = 0.85; const d = new THREE.Mesh(new THREE.BoxGeometry(1, 1.6, 0.1), neon(0xffd400, 0.8)); d.position.set(0, 1.6, dz); t.add(d); const tl = textPlane(i ? 'Tower B\nOffices for sale' : 'Tower A\nOffices for sale', { size: 50, w: 768, h: 220, pw: 2.4, color: '#3a1e05', bg: 'rgba(255,236,200,.95)' }); tl.position.set(t.position.x, 3.0, fz + 0.4); scene.add(tl); return d; });
   // ---- zone 4: knife, grindstone, rope ring ----
-  const knife = makeKnife(); knife.position.set(-4, 0.15, -48.5); knife.rotation.set(0, 0.6, Math.PI / 2); scene.add(knife); S.knifeItem = knife;
-  const kg = glow(0xffd400, 1.8, 0.5); kg.position.copy(knife.position).setY(0.4); scene.add(kg); S.knifeGlow = kg;
-  const grind = new THREE.Group(); grind.position.set(4.6, 0, -52); scene.add(grind); S.grind = grind;
+  const knife = makeKnife(); knife.scale.setScalar(1.6); knife.position.set(-1.8, 0.2, -64); knife.rotation.set(0, 0.6, Math.PI / 2); scene.add(knife); S.knifeItem = knife;
+  const kg = glow(0xffd400, 2.8, 0.7); kg.position.copy(knife.position).setY(0.4); scene.add(kg); S.knifeGlow = kg;
+  const grind = new THREE.Group(); grind.position.set(6.4, 0, -68); scene.add(grind); S.grind = grind;
   const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.25, 24), new THREE.MeshStandardMaterial({ color: 0x8a8a8a, roughness: 0.9 })); wheel.rotation.z = Math.PI / 2; wheel.position.y = 1.0; grind.add(wheel); S.grindWheel = wheel;
   const frame = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.7, 1.4), mat(0x6a4524, { r: 0.9 })); frame.position.y = 0.35; grind.add(frame);
-  const rope = new THREE.Group(); rope.position.set(-4.5, 0, -60); scene.add(rope); S.rope = rope;
+  const rope = new THREE.Group(); rope.position.set(BTN[3][0], 0, BTN[3][1]); scene.add(rope); S.rope = rope;
   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.2, 8), mat(0x6a4524)); p.position.set(Math.cos(a) * 1.6, 0.6, Math.sin(a) * 1.6); rope.add(p); }
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.06, 6, 40), new THREE.MeshStandardMaterial({ color: 0xd9b26a, roughness: 0.9 })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.95; rope.add(ring);
   const ring2 = ring.clone(); ring2.position.y = 0.5; rope.add(ring2);
   // ---- zone 5: the dune ----
-  const dune = new THREE.Mesh(new THREE.SphereGeometry(3, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: softTex, roughness: 1, color: 0xe8c08a })); dune.scale.set(0.85, 0.35, 1.2); dune.position.set(4, 0, -74); dune.receiveShadow = true; scene.add(dune);
+  const dune = new THREE.Mesh(new THREE.SphereGeometry(3, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: softTex, roughness: 1, color: 0xe8c08a })); dune.scale.set(0.85, 0.35, 1.2); dune.position.set(BTN[4][0], 0, BTN[4][1]); dune.receiveShadow = true; scene.add(dune);
   S.buttons[4].position.y = 0.95;
   // Spike's getaway pad beyond the last gate
-  const pad = new THREE.Mesh(new THREE.CylinderGeometry(2, 2.2, 0.3, 32), neon(0xff3ad2, 1)); pad.position.set(0, 0.15, -95); scene.add(pad);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(2, 2.2, 0.3, 32), neon(0xff3ad2, 1)); pad.position.set(2, 0.15, -106); scene.add(pad);
 
   S.update = (dt, t) => {
     if (S.tick) S.tick(dt, t);
@@ -206,5 +267,14 @@ export function makeAgent() {
   const boards = new THREE.Group(); g.add(boards); g.userData.boards = boards;
   for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.9), new THREE.MeshStandardMaterial({ color: 0x8a5a2a, roughness: 0.8 })); b.position.set(sx * 0.27, 0.02, -0.04); boards.add(b); }
   boards.visible = false;
+  // the knife the agent carries, held out in the right hand: dull and grey when blunt, bright with a glint when sharp
+  const hand = new THREE.Group(); hand.position.set(0.52, 0.85, 0); hand.rotation.set(-0.35, 0, -0.95); g.add(hand);
+  const kb = makeKnife(false); kb.scale.setScalar(1.15); hand.add(kb);
+  const ks = makeKnife(true); ks.scale.setScalar(1.15); hand.add(ks);
+  kb.traverse(o => { if (o.material && o.material.metalness > 0.9) { o.material = o.material.clone(); o.material.color.set(0x7d7f84); o.material.roughness = 0.8; } });
+  const glint = glow(0xffffff, 0.9, 0.9); glint.position.set(0, 0.7, 0); ks.add(glint); ks.userData.glint = glint;
+  kb.visible = ks.visible = false;
+  g.userData.setKnife = (kind) => { kb.visible = kind === 'blunt'; ks.visible = kind === 'sharp'; };
+  g.userData.knifeTick = (t) => { if (ks.visible) glint.material.opacity = 0.5 + 0.5 * Math.abs(Math.sin(t * 3)); };
   return g;
 }

@@ -230,7 +230,7 @@ export function unlockAudio() {
 export function applyVolumes() {
   if (!ctx) return;
   master.gain.value = settings.muted ? 0 : 1;
-  musicBus.gain.value = settings.music * 0.5;
+  musicBus.gain.value = settings.music * 0.9;
   sfxBus.gain.value = settings.sfx;
 }
 
@@ -313,6 +313,7 @@ const N = n => 440 * Math.pow(2, (n - 69) / 12);
 const TRACKS = {
   calm: { bpm: 72, chords: [[48, 55, 59, 64], [45, 52, 55, 60], [41, 48, 52, 57], [43, 50, 55, 59]], arp: 0.5, bass: false, hat: false },
   tense: { bpm: 100, chords: [[45, 52, 57, 60], [46, 53, 58, 61], [45, 52, 57, 60], [44, 51, 56, 59]], arp: 1, bass: true, hat: true },
+  desert: { bpm: 96, chords: [[50, 57, 62, 65], [50, 57, 62, 65], [48, 55, 60, 63], [46, 53, 58, 62]], arp: 1, bass: true, hat: true, kick: true, lead: [74, 77, 76, 74, 72, 74, 69, 0, 74, 77, 79, 77, 76, 74, 72, 0] },
   fast: { bpm: 126, chords: [[45, 52, 57, 60], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 62]], arp: 1, bass: true, hat: true },
 };
 let track = null, nextTime = 0, step = 0, timer = null, intensity = 1;
@@ -345,6 +346,8 @@ function schedule() {
       const n = ch[(step * 3 + bar) % ch.length] + 12 + (Math.random() < 0.3 ? 12 : 0);
       tone(N(n), nextTime, track === 'calm' ? 1.4 : 0.35, { type: 'sine', gain: track === 'calm' ? 0.03 : 0.035, bus: musicBus });
     }
+    if (T.kick && s8 % 4 === 0) tone(110, nextTime, 0.18, { type: 'sine', gain: 0.12, bus: musicBus, slideTo: 40, attack: 0.004 });
+    if (T.lead && s8 % 2 === 0) { const ln = T.lead[(step / 2) % T.lead.length]; if (ln) tone(N(ln), nextTime, eighth * 1.8, { type: 'triangle', gain: 0.028, bus: musicBus, attack: 0.02, filter: 2400 }); }
     if (T.hat) {
       const s = ctx.createBufferSource(); s.buffer = noiseBuf;
       const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000;

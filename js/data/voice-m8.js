@@ -9,77 +9,101 @@ export const CLIPS = {
 8.306
 ]
 },
-"Commander, the gates are pressure locks. Each one needs a calculation, and the answers are hidden in the valley itself.": {
+"Commander, the gates are pressure locks, and the valley is full of traps. Soft sand, a mud road, sinking ground, a roped-off lesson.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
 0.0,
-6.692
+7.878
 ]
 },
-"Then we explore, Agent. Every zone hides a lesson button. Find it, learn from it, and use what you learn to open the gate. Think before you walk.": {
+"Then we act, Agent. Every zone hides a lesson button. Find it, learn from it, then make the right move: the right ride, the right truck, the right tower. Right moves earn points. Wrong moves cost points and make Spike stronger.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-1.mp3",
 0.0,
-9.13
+13.802
 ],
 "m": [
 "audio/m8/cmdr-m-1.mp3",
 0.0,
-9.407
+14.634
 ]
 },
 "Move with the arrow keys or W A S D, or tap the sand where you want to go. When something glows nearby, press the action button, or the E key.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-1.mp3",
-9.38,
+14.052,
 10.047
 ],
 "m": [
 "audio/m8/cmdr-m-1.mp3",
-9.657,
+14.884,
 10.538
 ]
 },
-"Signs in the valley give hints. If you are stuck, tap Hint and I will help. Wrong answers at a gate set off Spike's alarm and make him stronger for the final fight.": {
+"Some gates show their question on the door. Walk onto the pad with the right answer. If you are stuck, tap Hint.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-6.942,
-9.25
+8.128,
+6.152
 ]
 },
-"Zone one. Spike went this way. Find the lesson button, then open the first gate.": {
+"Zone one, Camel Sands. Soft sand blocks the way, and two animals wait to carry you. Find the lesson button first. Try looking behind you.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-16.442,
-4.821
+14.53,
+8.69
 ]
 },
-"You are sinking! Your small feet press hard on soft sand. Too much pressure. How could you spread your weight?": {
+"You are sinking! Your small feet press hard on soft sand. Too much pressure.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-21.513,
-5.798
+23.47,
+4.178
 ]
 },
-"Sand shoes! Wide, flat boards. Tap the shoes button to wear them or take them off.": {
+"Find this zone's lesson button first. It will tell you which animal to ride.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-27.561,
-5.091
+27.898,
+4.343
+]
+},
+"The camel's big flat feet spread its weight. It walks right over the soft sand!": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-1.mp3",
+32.49,
+4.114
+]
+},
+"Ha! Small hooves, big pressure. Your horse is sinking! You lose points, and I get stronger.": {
+"who": "spike",
+"a": [
+"audio/m8/spike-1.mp3",
+8.556,
+5.362
+]
+},
+"Sand shoes! Wide, flat boards, like camel feet. Tap the shoes button to wear them or take them off.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-1.mp3",
+36.854,
+6.194
 ]
 },
 "Sand shoes on. Your weight is spread over a much bigger area.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-32.902,
+43.298,
 3.407
 ]
 },
@@ -87,36 +111,36 @@ export const CLIPS = {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-36.559,
+46.955,
 3.199
-]
-},
-"You crossed the soft sand! Bigger area, less pressure, no sinking.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-1.mp3",
-40.007,
-3.698
 ]
 },
 "This gate is locked. Find this zone's lesson button first. The answer is in the lesson.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-43.956,
+50.404,
 4.987
+]
+},
+"Not yet. Finish this zone's job first.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-1.mp3",
+55.641,
+2.513
 ]
 },
 "Lesson: camels have large, flat feet. The weight of a camel's body is spread over a large area, so the pressure is reduced, and the camel does not sink into the sand.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-1.mp3",
-19.677,
+24.349,
 10.602
 ],
 "m": [
 "audio/m8/cmdr-m-1.mp3",
-20.445,
+25.672,
 11.391
 ]
 },
@@ -124,36 +148,36 @@ export const CLIPS = {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-49.193,
+58.404,
 5.611
 ]
 },
-"Gate one. A camel weighs 6000 newtons. Its four feet touch a total area of 0.4 square metres. What pressure does it put on the sand?": {
+"Gate one. Read the question on the door, then walk onto the pad with the right answer.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-1.mp3",
-30.529,
-9.941
+35.201,
+5.482
 ],
 "m": [
 "audio/m8/cmdr-m-1.mp3",
-32.087,
-10.602
+37.313,
+5.525
 ]
 },
-"Zone two. A broken truck, and a lesson button stuck high on a lift. The sign says the lift answers only to pressure.": {
+"Zone two, Truck Stop. A mud road cuts the valley, too deep to walk. Two trucks wait. And the lesson button is stuck high on a lift that answers only to pressure.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-55.054,
-7.067
+64.264,
+9.728
 ]
 },
 "The plate does not click. Your wide sand shoes spread your weight over too much area. Not enough pressure.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-62.37,
+74.242,
 5.715
 ]
 },
@@ -161,62 +185,118 @@ export const CLIPS = {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-1.mp3",
-68.335,
+80.206,
 4.259
+]
+},
+"Find this zone's lesson first. It will tell you which truck can cross the road.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-1.mp3",
+84.716,
+4.178
+]
+},
+"Broad double wheels spread the load. Low pressure on the tyres, and the truck rolls safely across!": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-2.mp3",
+0.0,
+5.445
+]
+},
+"Bang! Thin tyres, small area, huge pressure. They burst! You lose points, and I get stronger.": {
+"who": "spike",
+"a": [
+"audio/m8/spike-1.mp3",
+14.168,
+5.827
+]
+},
+"That mud road is too deep to walk. You need a truck.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-2.mp3",
+5.695,
+2.763
 ]
 },
 "Lesson: buses and trucks have broad, double wheels. The weight of a heavy truck is spread over a large area, so the pressure on each tyre is reduced, and the tyres do not burst.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-1.mp3",
-40.72,
+40.933,
 11.434
 ],
 "m": [
 "audio/m8/cmdr-m-1.mp3",
-42.939,
+43.088,
 12.095
 ]
 },
 "This truck had only four thin tyres. Look what happened to them.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-1.mp3",
-72.845,
+"audio/m8/nudge-2.mp3",
+8.708,
 3.324
 ]
 },
-"Gate two. A truck weighs 80,000 newtons. The road can take at most 400,000 newtons per square metre. Each tyre touches 0.02 square metres. What is the smallest number of tyres it needs?": {
+"Gate two. The question is on the door. Walk onto the pad with the right answer.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-1.mp3",
-52.404,
-14.293
+52.617,
+5.119
 ],
 "m": [
 "audio/m8/cmdr-m-1.mp3",
-55.284,
-14.826
+55.433,
+5.162
 ]
 },
-"Zone three. Two towers: one leaning and sinking, one standing straight. The lesson button is on an island in soft sand.": {
+"Zone three, Tower Flats. The key to the next gate is in an office on the top floor. Buy an office in the right tower. The lesson is on an island in soft sand.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-1.mp3",
-76.418,
-7.295
+"audio/m8/nudge-2.mp3",
+12.281,
+9.604
+]
+},
+"Find this zone's lesson first. It will tell you which tower is safe.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-2.mp3",
+22.135,
+3.678
+]
+},
+"Smart buy! The wide foundation spreads the weight, so the tower stands firm. The key was in your office!": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-2.mp3",
+26.063,
+5.965
+]
+},
+"That tower stands on thin legs. Small area, big pressure, and it sinks into the clay! You lose points, and I get stronger.": {
+"who": "spike",
+"a": [
+"audio/m8/spike-1.mp3",
+20.245,
+7.353
 ]
 },
 "Lesson: buildings have a wide foundation. The weight of the building is spread over a large area, which reduces the pressure on the ground beneath it.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-1.mp3",
-66.947,
+57.987,
 9.471
 ],
 "m": [
 "audio/m8/cmdr-m-1.mp3",
-70.36,
+60.845,
 9.706
 ]
 },
@@ -224,7 +304,7 @@ export const CLIPS = {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-2.mp3",
-0.0,
+32.277,
 6.567
 ]
 },
@@ -232,52 +312,76 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-1.mp3",
-76.668,
+67.708,
 11.199
 ],
 "m": [
-"audio/m8/cmdr-m-2.mp3",
-0.0,
+"audio/m8/cmdr-m-1.mp3",
+70.801,
 11.498
 ]
 },
-"Zone four. Spike has roped off the lesson button. Only a sharp edge can cut that rope.": {
+"Zone four, Rope Gorge. Spike has roped off the lesson button. Only a sharp edge can cut that rope.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-2.mp3",
-6.817,
-5.237
+39.095,
+6.11
 ]
 },
-"A knife! But it is blunt. Its edge is wide and rounded.": {
+"A knife! But it is blunt. Its edge is wide and rounded. Find the grindstone.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-2.mp3",
-12.304,
-3.407
+45.455,
+4.738
+]
+},
+"Hold to sharpen. Watch the edge area shrink and the pressure grow. Stop when the pressure reaches 3000 newtons per square centimetre. Too thin, and the edge chips.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-2.mp3",
+50.443,
+10.082
+]
+},
+"Still too blunt. The pressure is not enough to cut the rope. Sharpen a little more.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-2.mp3",
+60.775,
+4.384
+]
+},
+"Too thin! The edge chipped off. Start again, and lose some points!": {
+"who": "spike",
+"a": [
+"audio/m8/spike-1.mp3",
+27.847,
+3.624
 ]
 },
 "The blunt edge just squashes the rope. Big area, small pressure. It will not cut.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-2.mp3",
-15.961,
+65.41,
 4.697
 ]
 },
-"Sharpened! The edge is now very thin. Same push, tiny area.": {
+"Perfect edge! Same push, tiny area, huge pressure.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-2.mp3",
-20.908,
-3.844
+70.356,
+3.386
 ]
 },
 "Cut! A sharp edge puts the force on a tiny area, so the pressure is huge.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-2.mp3",
-25.002,
+73.992,
 4.572
 ]
 },
@@ -290,28 +394,28 @@ export const CLIPS = {
 ],
 "m": [
 "audio/m8/cmdr-m-2.mp3",
-11.748,
+0.0,
 13.759
 ]
 },
-"Gate four. Your arm pushes a sharp blade with 30 newtons. Its edge touches only 0.01 square centimetres. What pressure does it exert, in newtons per square centimetre?": {
+"Gate four. The question is on the door. Walk onto the pad with the right answer.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
 13.156,
-12.287
+5.247
 ],
 "m": [
 "audio/m8/cmdr-m-2.mp3",
-25.757,
-12.735
+14.009,
+5.269
 ]
 },
 "Last zone! The vault. Its lock works in a different unit, dynes. The lesson button is on top of the dune.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-2.mp3",
-29.824,
+78.814,
 6.256
 ]
 },
@@ -319,12 +423,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
-25.693,
+18.653,
 11.434
 ],
 "m": [
 "audio/m8/cmdr-m-2.mp3",
-38.743,
+19.528,
 12.074
 ]
 },
@@ -332,12 +436,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
-37.377,
+30.337,
 12.565
 ],
 "m": [
 "audio/m8/cmdr-m-2.mp3",
-51.067,
+31.852,
 13.247
 ]
 },
@@ -345,12 +449,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
-50.192,
+43.152,
 5.29
 ],
 "m": [
 "audio/m8/cmdr-m-2.mp3",
-64.564,
+45.349,
 5.333
 ]
 },
@@ -358,7 +462,7 @@ export const CLIPS = {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-2.mp3",
-36.33,
+85.32,
 2.679
 ]
 },
@@ -366,39 +470,55 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-8.556,
+31.721,
 3.942
+]
+},
+"Wrong pad! My alarm rings. I grow stronger!": {
+"who": "spike",
+"a": [
+"audio/m8/spike-1.mp3",
+35.913,
+2.546
+]
+},
+"Right pad! The gate opens.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-3.mp3",
+0.0,
+1.785
 ]
 },
 "Wrong! My alarm rings. I grow stronger!": {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-12.748,
+38.709,
 2.29
 ]
 },
 "The lock clicks open!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-39.259,
+"audio/m8/nudge-3.mp3",
+2.035,
 1.286
 ]
 },
 "Here is a hint.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-40.795,
+"audio/m8/nudge-3.mp3",
+3.572,
 1.037
 ]
 },
 "Great speed, Agent! Time bonus!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-42.082,
+"audio/m8/nudge-3.mp3",
+4.858,
 1.952
 ]
 },
@@ -406,15 +526,15 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-15.288,
+41.248,
 5.319
 ]
 },
 "Pressure sends the dart. Each 10 dynes per square centimetre is 1 metre. Force in dynes equals pressure times the tip area. Wrong answers and misses make him stronger.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-44.284,
+"audio/m8/nudge-3.mp3",
+7.06,
 10.559
 ]
 },
@@ -422,7 +542,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-20.857,
+46.817,
 2.755
 ]
 },
@@ -430,12 +550,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
-55.732,
+48.692,
 5.503
 ],
 "m": [
 "audio/m8/cmdr-m-2.mp3",
-70.147,
+50.932,
 5.567
 ]
 },
@@ -443,7 +563,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-23.862,
+49.822,
 2.247
 ]
 },
@@ -451,12 +571,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
-61.485,
+54.445,
 3.861
 ],
 "m": [
 "audio/m8/cmdr-m-2.mp3",
-75.964,
+56.749,
 3.925
 ]
 },
@@ -464,7 +584,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-26.359,
+52.32,
 3.412
 ]
 },
@@ -472,36 +592,36 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
-65.596,
+58.556,
 5.482
 ],
 "m": [
 "audio/m8/cmdr-m-2.mp3",
-80.139,
+60.924,
 5.589
 ]
 },
 "Hidden bonus unlocked! This one is for real experts.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-55.093,
+"audio/m8/nudge-3.mp3",
+17.869,
 3.365
 ]
 },
 "Correct!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-58.708,
+"audio/m8/nudge-3.mp3",
+21.485,
 0.663
 ]
 },
 "Sharp thinking!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-59.621,
+"audio/m8/nudge-3.mp3",
+22.398,
 0.933
 ]
 },
@@ -509,36 +629,36 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
-71.328,
+64.288,
 1.535
 ],
 "m": [
 "audio/m8/cmdr-m-2.mp3",
-85.977,
+66.763,
 1.45
 ]
 },
 "Second try, still counts!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-60.804,
+"audio/m8/nudge-3.mp3",
+23.58,
 1.577
 ]
 },
 "Three in a row! Double points next!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-62.631,
+"audio/m8/nudge-3.mp3",
+25.407,
 1.972
 ]
 },
 "Not quite. Read the hint and try again.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-64.853,
+"audio/m8/nudge-3.mp3",
+27.63,
 2.285
 ]
 },
@@ -546,15 +666,15 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-30.021,
+55.981,
 1.018
 ]
 },
 "So close! Check the spelling.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-67.388,
+"audio/m8/nudge-3.mp3",
+30.164,
 1.764
 ]
 },
@@ -562,15 +682,15 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-31.289,
+57.25,
 1.76
 ]
 },
 "Not this time. Read the answer, it comes back later.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-69.402,
+"audio/m8/nudge-3.mp3",
+32.179,
 3.075
 ]
 },
@@ -578,7 +698,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-33.299,
+59.26,
 1.294
 ]
 },
@@ -586,15 +706,15 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-34.843,
+60.803,
 1.167
 ]
 },
 "Direct hit!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-72.727,
+"audio/m8/nudge-3.mp3",
+35.504,
 0.849
 ]
 },
@@ -602,7 +722,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-36.259,
+62.22,
 1.845
 ]
 },
@@ -610,15 +730,15 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-38.354,
+64.314,
 2.035
 ]
 },
 "Missed. Force equals pressure times area.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-73.827,
+"audio/m8/nudge-3.mp3",
+36.603,
 2.554
 ]
 },
@@ -626,7 +746,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-40.639,
+66.6,
 1.378
 ]
 },
@@ -634,7 +754,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-42.268,
+68.228,
 1.781
 ]
 },
@@ -642,7 +762,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-44.299,
+70.259,
 1.336
 ]
 },
@@ -650,7 +770,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-45.885,
+71.845,
 2.354
 ]
 },
@@ -658,7 +778,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-48.489,
+74.449,
 2.163
 ]
 },
@@ -666,7 +786,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-50.901,
+76.862,
 2.29
 ]
 },
@@ -674,7 +794,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-53.441,
+79.402,
 1.823
 ]
 },
@@ -682,7 +802,7 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-55.514,
+81.475,
 3.221
 ]
 },
@@ -690,71 +810,71 @@ export const CLIPS = {
 "who": "spike",
 "a": [
 "audio/m8/spike-1.mp3",
-58.985,
+84.946,
 4.429
 ]
 },
 "80 dynes act on 10 square centimetres. The pressure is...": {
 "who": "spike",
 "a": [
-"audio/m8/spike-1.mp3",
-63.665,
+"audio/m8/spike-2.mp3",
+0.0,
 3.794
 ]
 },
 "A book presses more on the table when it...": {
 "who": "spike",
 "a": [
-"audio/m8/spike-1.mp3",
-67.709,
+"audio/m8/spike-2.mp3",
+4.044,
 2.311
 ]
 },
 "True or false: pressure can be measured in dynes per square centimetre.": {
 "who": "spike",
 "a": [
-"audio/m8/spike-1.mp3",
-70.269,
+"audio/m8/spike-2.mp3",
+6.605,
 4.154
 ]
 },
 "Which has a pointed end to increase pressure?": {
 "who": "spike",
 "a": [
-"audio/m8/spike-1.mp3",
-74.673,
+"audio/m8/spike-2.mp3",
+11.009,
 2.354
 ]
 },
 "Right on!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-76.631,
+"audio/m8/nudge-3.mp3",
+39.407,
 0.766
 ]
 },
 "Too much!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-77.647,
+"audio/m8/nudge-3.mp3",
+40.423,
 0.684
 ]
 },
 "Too little!": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-78.581,
+"audio/m8/nudge-3.mp3",
+41.357,
 0.808
 ]
 },
 "Nothing to do here yet.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-79.638,
+"audio/m8/nudge-3.mp3",
+42.415,
 1.307
 ]
 },
@@ -762,12 +882,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
-73.113,
+66.073,
 5.333
 ],
 "m": [
-"audio/m8/cmdr-m-3.mp3",
-0.0,
+"audio/m8/cmdr-m-2.mp3",
+68.463,
 5.567
 ]
 },
@@ -775,25 +895,25 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-2.mp3",
-78.696,
+71.656,
 6.762
 ],
 "m": [
-"audio/m8/cmdr-m-3.mp3",
-5.817,
+"audio/m8/cmdr-m-2.mp3",
+74.28,
 6.911
 ]
 },
 "Exercise 2, Q3 (ii): explain why buildings have a wide foundation.": {
 "who": "cmdr",
 "f": [
-"audio/m8/cmdr-f-3.mp3",
-0.0,
+"audio/m8/cmdr-f-2.mp3",
+78.668,
 5.781
 ],
 "m": [
-"audio/m8/cmdr-m-3.mp3",
-12.979,
+"audio/m8/cmdr-m-2.mp3",
+81.441,
 5.994
 ]
 },
@@ -801,12 +921,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-6.031,
+0.0,
 7.274
 ],
 "m": [
 "audio/m8/cmdr-m-3.mp3",
-19.223,
+0.0,
 7.338
 ]
 },
@@ -814,12 +934,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-13.555,
+7.524,
 6.677
 ],
 "m": [
 "audio/m8/cmdr-m-3.mp3",
-26.811,
+7.588,
 7.082
 ]
 },
@@ -827,12 +947,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-20.481,
+14.451,
 6.25
 ],
 "m": [
 "audio/m8/cmdr-m-3.mp3",
-34.143,
+14.92,
 6.207
 ]
 },
@@ -840,12 +960,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-26.981,
+20.951,
 3.541
 ],
 "m": [
 "audio/m8/cmdr-m-3.mp3",
-40.6,
+21.377,
 3.583
 ]
 },
@@ -853,51 +973,51 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-30.772,
+24.741,
 7.53
 ],
 "m": [
 "audio/m8/cmdr-m-3.mp3",
-44.433,
+25.211,
 7.722
 ]
 },
-"Exercise 2, Q5 (i): force = 80 dynes, area = 10 cm². What is the pressure in dynes/cm²? Type the number.": {
+"A brick weighing 2000 dynes rests on a face of 50 cm². What is the pressure in dynes/cm²? Type the number.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-38.552,
-10.474
+32.521,
+8.959
 ],
 "m": [
 "audio/m8/cmdr-m-3.mp3",
-52.405,
-10.943
+33.183,
+9.301
 ]
 },
-"P = F ÷ A = 80 ÷ 10 = 8 dynes/cm².": {
+"P = F ÷ A = 2000 ÷ 50 = 40 dynes/cm².": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-49.276,
-7.189
+41.731,
+7.871
 ],
 "m": [
 "audio/m8/cmdr-m-3.mp3",
-63.599,
-7.402
+42.733,
+8.17
 ]
 },
 "Exercise 2, Q5 (ii): force = 80 N, area = 100 cm². What is the pressure in newtons/cm²?": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-56.715,
+49.852,
 10.453
 ],
 "m": [
 "audio/m8/cmdr-m-3.mp3",
-71.251,
+51.153,
 11.05
 ]
 },
@@ -905,12 +1025,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-67.417,
+60.555,
 6.698
 ],
 "m": [
 "audio/m8/cmdr-m-3.mp3",
-82.551,
+62.453,
 7.018
 ]
 },
@@ -918,12 +1038,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-74.365,
+67.503,
 9.557
 ],
 "m": [
-"audio/m8/cmdr-m-4.mp3",
-0.0,
+"audio/m8/cmdr-m-3.mp3",
+69.721,
 9.941
 ]
 },
@@ -931,12 +1051,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-3.mp3",
-84.172,
+77.309,
 5.247
 ],
 "m": [
-"audio/m8/cmdr-m-4.mp3",
-10.191,
+"audio/m8/cmdr-m-3.mp3",
+79.912,
 5.311
 ]
 },
@@ -949,7 +1069,7 @@ export const CLIPS = {
 ],
 "m": [
 "audio/m8/cmdr-m-4.mp3",
-15.752,
+0.0,
 13.546
 ]
 },
@@ -962,72 +1082,72 @@ export const CLIPS = {
 ],
 "m": [
 "audio/m8/cmdr-m-4.mp3",
-29.548,
+13.796,
 11.135
 ]
 },
-"Exercise 2, Q6 (i): a book weighing 1200 dynes (20 cm × 12 cm × 4 cm) stands on its edge, 12 cm × 4 cm. What is the pressure in dynes/cm²? Type the number.": {
+"The same 1200 dyne book is turned to stand on its smallest face. What happens to the pressure on the table?": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-4.mp3",
 23.944,
-16.106
+7.743
 ],
 "m": [
 "audio/m8/cmdr-m-4.mp3",
-40.933,
-17.151
+25.181,
+8.063
 ]
 },
-"Area = 12 × 4 = 48 cm². P = 1200 ÷ 48 = 25 dynes/cm².": {
+"Same force on a smaller area gives a larger pressure.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-4.mp3",
-40.3,
-11.029
+31.937,
+3.861
 ],
 "m": [
 "audio/m8/cmdr-m-4.mp3",
-58.335,
-11.583
+33.495,
+3.903
 ]
 },
-"Exercise 2, Q6 (ii): the same book lies flat on the table, 20 cm × 12 cm. What is the pressure in dynes/cm²? Type the number.": {
+"A box weighing 3000 dynes presses on a table with a pressure of 15 dynes/cm². What area does it touch, in cm²? Type the number.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-4.mp3",
-51.579,
-11.434
+36.048,
+10.346
 ],
 "m": [
 "audio/m8/cmdr-m-4.mp3",
-70.168,
-12.074
+37.648,
+10.773
 ]
 },
-"Area = 20 × 12 = 240 cm². P = 1200 ÷ 240 = 5 dynes/cm².": {
+"Area = F ÷ P = 3000 ÷ 15 = 200 cm².": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-4.mp3",
-63.263,
-11.797
+46.644,
+7.594
 ],
 "m": [
-"audio/m8/cmdr-m-5.mp3",
-0.0,
-12.159
+"audio/m8/cmdr-m-4.mp3",
+48.671,
+7.914
 ]
 },
 "Pressure acting on a body can be reduced by ______ the area in contact with the surface.": {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-4.mp3",
-75.309,
+54.488,
 5.951
 ],
 "m": [
-"audio/m8/cmdr-m-5.mp3",
-12.409,
+"audio/m8/cmdr-m-4.mp3",
+56.835,
 5.93
 ]
 },
@@ -1035,64 +1155,64 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-4.mp3",
-81.511,
+60.689,
 4.117
 ],
 "m": [
-"audio/m8/cmdr-m-5.mp3",
-18.589,
+"audio/m8/cmdr-m-4.mp3",
+63.015,
 4.138
 ]
 },
 "True or false: pins have a pointed end so that a small force gives a great pressure.": {
 "who": "cmdr",
 "f": [
-"audio/m8/cmdr-f-5.mp3",
-0.0,
+"audio/m8/cmdr-f-4.mp3",
+65.056,
 5.738
 ],
 "m": [
-"audio/m8/cmdr-m-5.mp3",
-22.977,
+"audio/m8/cmdr-m-4.mp3",
+67.403,
 5.781
 ]
 },
 "True. The tiny point means a tiny area and a great pressure.": {
 "who": "cmdr",
 "f": [
-"audio/m8/cmdr-f-5.mp3",
-5.988,
+"audio/m8/cmdr-f-4.mp3",
+71.044,
 4.351
 ],
 "m": [
-"audio/m8/cmdr-m-5.mp3",
-29.008,
+"audio/m8/cmdr-m-4.mp3",
+73.433,
 4.394
 ]
 },
 "True or false: 1 m² is equal to 100 cm².": {
 "who": "cmdr",
 "f": [
-"audio/m8/cmdr-f-5.mp3",
-10.589,
+"audio/m8/cmdr-f-4.mp3",
+75.645,
 4.799
 ],
 "m": [
-"audio/m8/cmdr-m-5.mp3",
-33.652,
+"audio/m8/cmdr-m-4.mp3",
+78.077,
 4.927
 ]
 },
 "False. 1 m² = 100 cm × 100 cm = 10,000 cm².": {
 "who": "cmdr",
 "f": [
-"audio/m8/cmdr-f-5.mp3",
-15.639,
+"audio/m8/cmdr-f-4.mp3",
+80.695,
 7.487
 ],
 "m": [
 "audio/m8/cmdr-m-5.mp3",
-38.829,
+0.0,
 7.85
 ]
 },
@@ -1100,12 +1220,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-5.mp3",
-23.376,
+0.0,
 6.186
 ],
 "m": [
 "audio/m8/cmdr-m-5.mp3",
-46.929,
+8.1,
 6.101
 ]
 },
@@ -1113,12 +1233,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-5.mp3",
-29.812,
+6.436,
 6.869
 ],
 "m": [
 "audio/m8/cmdr-m-5.mp3",
-53.28,
+14.451,
 7.103
 ]
 },
@@ -1126,12 +1246,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-5.mp3",
-36.931,
+13.555,
 12.223
 ],
 "m": [
 "audio/m8/cmdr-m-5.mp3",
-60.633,
+21.804,
 12.799
 ]
 },
@@ -1139,12 +1259,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-5.mp3",
-49.404,
+26.028,
 8.874
 ],
 "m": [
 "audio/m8/cmdr-m-5.mp3",
-73.683,
+34.853,
 9.151
 ]
 },
@@ -1152,12 +1272,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-5.mp3",
-58.528,
+35.152,
 7.274
 ],
 "m": [
-"audio/m8/cmdr-m-6.mp3",
-0.0,
+"audio/m8/cmdr-m-5.mp3",
+44.255,
 7.466
 ]
 },
@@ -1165,12 +1285,12 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-5.mp3",
-66.052,
+42.676,
 5.759
 ],
 "m": [
-"audio/m8/cmdr-m-6.mp3",
-7.716,
+"audio/m8/cmdr-m-5.mp3",
+51.971,
 5.973
 ]
 },
@@ -1178,185 +1298,138 @@ export const CLIPS = {
 "who": "cmdr",
 "f": [
 "audio/m8/cmdr-f-5.mp3",
-72.061,
+48.685,
 7.701
 ],
 "m": [
-"audio/m8/cmdr-m-6.mp3",
-13.939,
+"audio/m8/cmdr-m-5.mp3",
+58.193,
 7.765
 ]
 },
 "Area = 20 × 4 = 80 cm². P = 1200 ÷ 80 = 15 dynes/cm².": {
 "who": "cmdr",
 "f": [
-"audio/m8/cmdr-f-6.mp3",
-0.0,
+"audio/m8/cmdr-f-5.mp3",
+56.636,
 10.517
 ],
 "m": [
-"audio/m8/cmdr-m-6.mp3",
-21.953,
+"audio/m8/cmdr-m-5.mp3",
+66.208,
 10.901
 ]
 },
 "Right answer! But check your spelling. The correct spelling is on the screen.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-2.mp3",
-81.196,
+"audio/m8/nudge-3.mp3",
+43.972,
 4.01
 ]
 },
-"The lesson button is beyond the soft sand. Walk onto it and you sink.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-2.mp3",
-85.456,
-3.844
-]
-},
-"Camels cross soft sand easily. What is special about their feet?": {
+"The lesson button is hidden behind some rocks. Try walking back, behind where you started.": {
 "who": "nudge",
 "a": [
 "audio/m8/nudge-3.mp3",
+48.232,
+5.174
+]
+},
+"Which animal can cross deep soft sand? Think about the size of its feet.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-3.mp3",
+53.656,
+3.969
+]
+},
+"Ride the camel. Then pick up the sand shoes on the far side.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-3.mp3",
+57.875,
+3.303
+]
+},
+"The lesson button is up on the lift. The yellow plate lowers it, but only with enough pressure.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-3.mp3",
+61.428,
+5.112
+]
+},
+"Take off your sand shoes and stand on the plate. Same weight, smaller area, more pressure.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-3.mp3",
+66.79,
+5.05
+]
+},
+"Which truck spreads its load over more tyre area? Drive that one.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-3.mp3",
+72.09,
+3.636
+]
+},
+"The lesson button is on the island in the soft sand pond. Wear your sand shoes.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-3.mp3",
+75.976,
+4.384
+]
+},
+"Which tower spreads its weight over the bigger area? Buy your office there.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-3.mp3",
+80.61,
+3.74
+]
+},
+"There is a knife on the left side of the gorge.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-3.mp3",
+84.6,
+2.264
+]
+},
+"Sharpen it at the grindstone. Stop when the pressure is between 3000 and 5000 newtons per square centimetre.": {
+"who": "nudge",
+"a": [
+"audio/m8/nudge-4.mp3",
 0.0,
-3.657
+6.9
 ]
 },
-"Look near the camel statue for something wide and flat to stand on.": {
+"Cut the rope with the sharp knife, then press the lesson button.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-3.mp3",
-3.907,
-3.866
+"audio/m8/nudge-4.mp3",
+7.15,
+3.282
 ]
 },
-"The lesson button is up on the lift. Something here lowers the lift.": {
+"The lesson button is on top of the dune, and the dune is soft sand. Wear your sand shoes.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-3.mp3",
-8.023,
-3.594
+"audio/m8/nudge-4.mp3",
+10.682,
+5.008
 ]
 },
-"The yellow plate needs pressure, and pressure is force divided by area.": {
+"Use what the lesson taught you at the gate. Pressure = force ÷ area.": {
 "who": "nudge",
 "a": [
-"audio/m8/nudge-3.mp3",
-11.867,
-3.989
-]
-},
-"Take off your sand shoes, then stand on the plate. Same weight, smaller area, more pressure.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-3.mp3",
-16.106,
-5.154
-]
-},
-"The lesson button is on the island in the soft sand pond.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-3.mp3",
-21.51,
-3.075
-]
-},
-"Put your sand shoes back on to cross the pond.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-3.mp3",
-24.834,
-2.45
-]
-},
-"The lesson button is inside the rope ring.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-3.mp3",
-27.535,
-2.285
-]
-},
-"There is a knife lying on the left side of the gorge.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-3.mp3",
-30.069,
-2.7
-]
-},
-"A blunt knife will not cut. Find the grindstone on the right and sharpen it.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-3.mp3",
-33.02,
-4.178
-]
-},
-"The lesson button is on top of the dune, and the dune is soft sand.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-3.mp3",
-37.448,
-3.657
-]
-},
-"Wear your sand shoes to climb the dune.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-3.mp3",
-41.354,
-1.994
-]
-},
-"Walk to the gate and use what the lesson taught you. The working is: pressure = force ÷ area.": {
-"who": "nudge",
-"a": [
-"audio/m8/nudge-3.mp3",
-43.598,
-6.152
-]
-},
-"Time to check what you learnt. 14 questions, 4 of them typed. If you slip, I will explain and you get a second try.": {
-"who": "cmdr",
-"f": [
-"audio/m8/cmdr-f-6.mp3",
-10.767,
-7.743
-],
-"m": [
-"audio/m8/cmdr-m-6.mp3",
-33.104,
-7.893
-]
-},
-"Two harder questions. The answers are in your chapter, but you need to think one step further. Each is worth 200 points.": {
-"who": "cmdr",
-"f": [
-"audio/m8/cmdr-f-6.mp3",
-18.76,
-7.829
-],
-"m": [
-"audio/m8/cmdr-m-6.mp3",
-41.247,
-8.021
-]
-},
-"Mission complete! You earned 3 stars and 4988 points. The Spread and Focus power cell is now lit.": {
-"who": "cmdr",
-"f": [
-"audio/m8/cmdr-f-6.mp3",
-26.839,
-8.447
-],
-"m": [
-"audio/m8/cmdr-m-6.mp3",
-49.517,
-8.831
+"audio/m8/nudge-4.mp3",
+15.94,
+4.593
 ]
 }
 };
