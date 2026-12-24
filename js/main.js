@@ -10,10 +10,15 @@ import { runQuestions, runRush, newRun } from './quiz.js';
 import M1 from './missions/m1.js';
 import M2 from './missions/m2.js';
 import M3 from './missions/m3.js';
+import M4 from './missions/m4.js';
+import M5 from './missions/m5.js';
+import M6 from './missions/m6.js';
+import M7 from './missions/m7.js';
+import M8 from './missions/m8.js';
 import { CLIPS as COMMON_CLIPS } from './data/voice-common.js';
 
 AUDIO.registerClips(COMMON_CLIPS); // lines every mission can use (the spelling note)
-const DEFS = { 1: M1, 2: M2, 3: M3 };
+const DEFS = { 1: M1, 2: M2, 3: M3, 4: M4, 5: M5, 6: M6, 7: M7, 8: M8 };
 const KEY = 'forceAgents.v1';
 
 // ---------------- saving (one save slot per player on this browser) ----------------
@@ -216,7 +221,7 @@ function openMissionList() {
     return `<button class="mcard ${open ? '' : 'locked'} ${p?.done ? 'done' : ''}" data-m="${m.id}" ${open ? '' : 'aria-disabled="true"'}>
       <span class="n">Mission ${m.id} · page${/to|,/.test(m.pages) ? 's' : ''} ${esc(m.pages)}</span><b>${esc(m.title)}</b><span class="s">${esc(s)}</span></button>`;
   }).join('');
-  const c = modal(`<h2>Missions</h2><p class="small muted">Missions 1 to 3 are ready. The others come in the next builds.</p><div class="mgrid">${cards}</div>
+  const c = modal(`<h2>Missions</h2><p class="small muted">Missions 1 to 8 are ready. The others come in the next builds.</p><div class="mgrid">${cards}</div>
     <div class="row end"><button class="btn ghost" data-act="close">Close</button></div>`);
   c.onclick = e => {
     const b = e.target.closest('[data-m]');
@@ -284,7 +289,7 @@ function abortMission() {
 
 let STEPS = ['Briefing', 'Training', 'Questions', 'Think!', 'Debrief'];
 function setSteps(def, challenge) {
-  STEPS = ['Briefing', 'Training', 'Questions', 'Think!', ...(def.boss ? ['Boss'] : []), ...(def.reviewMissed ? ['Second chance'] : []), ...(challenge ? ['Rush'] : []), 'Debrief'];
+  STEPS = ['Briefing', def.trainName || 'Training', 'Questions', 'Think!', ...(def.boss ? ['Boss'] : []), ...(def.reviewMissed ? ['Second chance'] : []), ...(challenge ? ['Rush'] : []), 'Debrief'];
 }
 function setStep(name) {
   const i = STEPS.indexOf(name);
@@ -333,7 +338,7 @@ async function startMission(id, opts = {}) {
     if (!opts.retrain) await briefing(def, ctx);
     else { stopShow(); hidePanel(); toast('Back to training. Every right answer will weaken the villain next time.', 3500); }
     // 2. fly-in
-    setStep('Training');
+    setStep(def.trainName || 'Training');
     stop();
     await def.flyIn(ctx); check();
     // 3. questions

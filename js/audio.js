@@ -99,6 +99,9 @@ export const CAST = {
   still: { name: 'Baron Still', pitch: 0.55, rate: 0.86 },
   magneta: { name: 'Madam Magneta', pitch: 0.8, rate: 0.92 },
   slick: { name: 'Countess Slick', pitch: 1.1, rate: 0.95 },
+  grinder: { name: 'The Grinder', pitch: 0.6, rate: 0.9 },
+  hector: { name: 'Heavy Hector', pitch: 0.5, rate: 0.85 },
+  spike: { name: 'Spike', pitch: 1.25, rate: 1.05 },
 };
 let srcNode = null;
 // Each character's lines are joined into a few sound files; a clip is [file, start, length].

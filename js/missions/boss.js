@@ -17,7 +17,7 @@ export async function calcBoss(ctx, run, o) {
   const { A, V, K } = o;
   const PAD = 6;
   const need = 5, total = ctx.challenge ? 150 : 210;
-  let power = 0.35, hits = 0, over = false, left = total, lastBeat = 0;
+  let power = o.power0 ?? 0.35, hits = 0, over = false, left = total, lastBeat = 0;
   const setPower = (p) => { power = Math.max(0, Math.min(1, p)); V.userData.setPower(power); V.scale.setScalar(1 + power * 0.6); };
   setPower(power);
   V.visible = true; V.rotation.y = 0; V.position.set(0, 1.2, PAD - 12); V.userData.baseY = 1.2;
@@ -211,5 +211,59 @@ export const SHOTS = {
       rule: `She is standing on ${surface}. On ${surface}, each newton slides the puck ${r} m. (${why}.)`,
       hint: `Divide the distance by the metres for each newton on ${surface}: ${d} ÷ ${r} = ${need} newtons.`,
       working: `On ${surface}: ${d} m ÷ ${r} m per newton = ${need} N.` };
+  },
+  // Mission 4: static friction holds the crate until the push beats it; after that each newton moves it
+  start(i) {
+    const list = [['sliding', 6, 10, 0.5], ['rolling', 9, 2, 1], ['sliding', 4, 10, 0.5], ['rolling', 12, 2, 1], ['sliding', 7.5, 10, 0.5], ['rolling', 6, 2, 1], ['sliding', 9, 10, 0.5], ['rolling', 14, 2, 1]];
+    const [how, d, s, r] = list[i % list.length];
+    const need = s + d / r;
+    const rule = how === 'rolling'
+      ? `Her crate is on rollers now. Rolling friction is tiny: the crate does not move until your push beats ${s} N. Every newton above ${s} N rolls it ${r} m.`
+      : `Her crate is sitting flat on the floor. Static friction holds it until your push beats ${s} N. Every newton above ${s} N slides it ${r} m.`;
+    return { d, surface: how === 'rolling' ? 'normal' : 'wood', unit: 'N', step: 1, max: 40, need, metres: (v) => Math.max(0, (v - s) * r),
+      rule,
+      hint: `First beat static friction: ${s} N. Then the distance: ${d} ÷ ${r} = ${d / r} N more. Total ${s} + ${d / r} = ${need} newtons.`,
+      working: `${s} N to beat static friction, plus ${d} ÷ ${r} = ${d / r} N to move it ${d} m: ${need} N.` };
+  },
+  // Mission 5: air resistance takes some force away; a streamlined dart loses less
+  drag(i) {
+    const list = [['blunt', 7, 6], ['streamlined', 8, 1], ['blunt', 5, 6], ['streamlined', 11, 1], ['flat', 6, 10], ['streamlined', 6.5, 1], ['blunt', 9, 6], ['flat', 4, 10]];
+    const [shape, d, loss] = list[i % list.length];
+    const r = 0.5, need = loss + d / r;
+    const name = { blunt: 'a blunt, box-shaped dart', streamlined: 'a streamlined, tear-drop dart', flat: 'a flat plate' }[shape];
+    return { d, unit: 'N', step: 1, max: 40, need, metres: (v) => Math.max(0, (v - loss) * r),
+      rule: `This shot fires ${name}. Air resistance takes away ${loss} N of your force. Every newton left sends it 0.5 m.`,
+      hint: `Air takes ${loss} N. For ${d} m you need ${d} ÷ 0.5 = ${d / r} N left over. Total ${loss} + ${d / r} = ${need} newtons.`,
+      working: `${loss} N lost to air resistance, plus ${d} ÷ 0.5 = ${d / r} N: ${need} N.` };
+  },
+  // Mission 6: the dial is in kilograms; gravity turns mass into weight (W = m × g), each newton sends the bolt 0.5 m
+  weight(i) {
+    const list = [[10, 10, 'Earth'], [4, 2, 'a tiny asteroid'], [15, 10, 'Earth'], [6, 4, 'Planet Zog'], [5, 10, 'Earth'], [9, 6, 'Planet Krell'], [8, 4, 'Planet Zog'], [12, 8, 'Planet Vex']];
+    const [d, g, where] = list[i % list.length];
+    const N = d / 0.5, need = N / g;
+    return { d, unit: 'kg', step: 0.5, max: 10, need, metres: (v) => v * g * 0.5,
+      rule: `You are on ${where}, where g = ${g} N per kg. Your dial sets the MASS of the shot. Each newton of its weight sends it 0.5 m.`,
+      hint: `Newtons for the distance: ${d} ÷ 0.5 = ${N} N. Then the mass: ${N} ÷ ${g} = ${need} kg.`,
+      working: `${d} m ÷ 0.5 = ${N} N, and ${N} N ÷ ${g} = ${need} kg.` };
+  },
+  // Mission 8: pressure in dynes/cm²; each 10 dynes/cm² sends the dart 1 m; the dial is in dynes
+  dynes(i) {
+    const list = [[8, 2], [6, 5], [10, 1.5], [12, 2.5], [5, 4], [9, 2], [7, 3], [14, 1]];
+    const [d, a] = list[i % list.length];
+    const P = d * 10, need = Math.round(P * a);
+    return { d, unit: 'dynes', step: 10, max: 600, need, metres: (v) => v / a / 10,
+      rule: `Desert darts: tip area ${a} cm². Every 10 dynes/cm² of pressure sends a dart 1 m. Your dial is in dynes.`,
+      hint: `For ${d} m you need ${d} × 10 = ${P} dynes/cm². Force = pressure × area = ${P} × ${a} = ${need} dynes.`,
+      working: `${d} m needs ${P} dynes/cm², and ${P} × ${a} cm² = ${need} dynes.` };
+  },
+  // Mission 7: pressure = force ÷ area; each N/cm² of pressure sends the dart 1 m
+  pressure(i) {
+    const list = [[8, 0.5], [12, 0.25], [5, 2], [10, 0.2], [6, 1.5], [9, 0.5], [14, 0.25], [4, 2.5]];
+    const [d, a] = list[i % list.length];
+    const need = Math.round(d * a * 100) / 100;
+    return { d, unit: 'N', step: 0.5, max: 20, need, metres: (v) => v / a,
+      rule: `This dart's tip has an area of ${a} cm². Each N/cm² of pressure sends it 1 m. Pressure = force ÷ area.`,
+      hint: `You need ${d} N/cm² of pressure. Force = pressure × area = ${d} × ${a} = ${need} N.`,
+      working: `${d} N/cm² × ${a} cm² = ${need} N. Check: ${need} ÷ ${a} = ${d} N/cm².` };
   },
 };

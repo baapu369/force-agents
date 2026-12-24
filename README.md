@@ -14,18 +14,18 @@ questions, then a boss fight against that mission's villain. Each finished missi
 | 1 | **Gauntlet Training** (built) | 134, 142 | Launch a ball at rings with a catapult drag (bigger force, bigger speed), swipe rolling balls into a goal (change of direction), hold a push to stop a runaway boulder before it smashes the trophy (stop motion), stretch a spring to a force in newtons and squeeze a bottle into a zone (change of shape), then 8 jobs against a closing Freeze Field: pick the right move and the effect. Units dyne and newton. | Baron Still |
 | 2 | **Invisible Hands** (built) | 135 to 136, 139 | Power a frog's leap to exact lily pads (muscular force); scrub a comb to charge it and lift paper bits (static electricity); sort iron from non-iron on a magnet crane; drop coins in the gravity vault and crack kgf-to-newton codes against the clock (1 kgf = 9.8 N); then 8 timed scanner events: contact or at a distance, and which force. | Madam Magneta |
 | 3 | **Grip Wars** (built) | 136 | Keep a swing going against air friction with well-timed pushes; push pucks across ice, wood, carpet and sandpaper with the same force, then calculate the force to stop on target rings; pull a block flat, on its end and on sandpaper with a spring balance (area does not matter, roughness does); then 8 timed oil-slick situations: more friction or less, and the fix. | Countess Slick |
-| 4 | Roll, Slide, Stick | 137 | Hold a crate still on a ramp (static), slide skis (sliding), shift a heavy load on rollers (rolling); rank rolling < sliding < static. | Countess Slick |
-| 5 | Friction Fixers | 138 | Design tyres with treads and spiked shoes, oil a squeaking machine, fit ball bearings, sprinkle talc on a carrom board, race a streamlined submarine, and watch a meteor burn up from friction heat. Wear and tear and wasted fuel. | The Grinder |
-| 6 | Weigh Station | 139 | Calibrate a spring balance (Robert Hooke), weigh a stone in air and in water (upthrust), travel from the Equator to the pole and watch weight change, W = mg, and 98 N = 10 kgf. Huygens and the pendulum clock. | Heavy Hector |
-| 7 | Pin Point | 141 | Push pointed and blunt pins through cardboard, calculate P = F/A in N/m² to unlock a vault, and see pressure rise as area shrinks. | Spike |
-| 8 | Desert Run | 142 to 143 | Get a camel and a horse across sand, choose tyres for a loaded truck on a soft road, build a wide foundation, sharpen a knife, and solve the pressure sums in dynes/cm² and N/m², including the book standing on its edge and lying flat. | Spike |
+| 4 | **Roll, Slide, Stick** (built) | 137 | Tilt a ramp as steep as it will go before static friction lets the crate slip (wood, then a rubber pad); pull a block with a spring balance to measure static (8 N), sliding (6 N) and rolling (1.5 N) friction, then work out the force on rollers; push a heavy crate into the vault on log rollers, moving each log to the front in time; then 10 timed scenes: name the friction. | Countess Slick |
+| 5 | **Friction Fixers** (built) | 138 | Brake a car at the line with smooth tyres (it skids into the wall) and treaded tyres (it stops), then calculate the fastest safe speed; keep a generator's gears, axle and slider cool with oil and ball bearings while hot parts burn fuel; build a submarine nose and tail, work out the force left after water resistance and race the Grinder's boxy sub; then 8 timed problems: is friction helping or harming, and the fix. A meteor burns up in the briefing. | The Grinder |
+| 6 | **Weigh Station** (built) | 139 | Hang 1 N weights on a spring and see each newton stretch it the same 1.5 cm, predict 6 N, weigh a mystery stone, then watch Heavy Hector overstretch a spring beyond its limit; weigh a 10 kg crate on Earth, the Moon, Mars and Jupiter with W = m × g (mass stays 10 kg), and compare the Equator with the North Pole; lower a stone into water and measure the upthrust; then 10 timed clues: mass or weight? Robert Hooke and Christiaan Huygens. | Heavy Hector |
+| 7 | **Pin Point** (built) | 141 | Press a pointed pin and a blunt pin into cardboard that tears at 40 N/cm² (2 N against 20 N), then work out the force for a drawing pin; drop a 60 N brick on three faces into sand and calculate P = F/A for each; change the area of a plate under a constant 120 N to hit set pressures (pressure varies inversely as area); then 8 timed problems: more pressure or less, and the fix. | Spike |
+| 8 | **Desert Run** (built, explore style) | 142 to 143 | Walk a desert valley with five sealed gates. Each zone hides a lesson button that takes some thinking to reach (sand shoes over soft sand, take them off to press a pressure plate, sharpen a blunt knife to cut a rope). Each button plays an animated, voiced lesson (camel vs horse, thin vs broad tyres, thin legs vs wide foundation, blunt vs sharp edge, dynes and cm²), and that lesson cracks the gate's pressure lock. The vault needs Exercise 2 Q5 (i) and Q6. | Spike |
 | 9 | Grand Showdown | 134 to 143 | Puzzles that join ideas from the whole chapter, every villain at once, a second chance at every question missed earlier, and a printable certificate. | All |
 
 ### Where each exercise question is covered
 
-**Exercise 1 (page 140):** Q1 in Mission 1 · Q2 in Mission 2 · Q3 in Mission 3 · Q4 in Mission 4 · Q5, Q6, Q7 (i) talc and (ii) spikes, Q8, Q9 in Mission 5 · Q7 (iii) rollers in Mission 4 · Q10 in Mission 6 · Q11 in Mission 2 · Q12 fill-in-the-blanks: (iv) to (vi) in Mission 2, (i), (ii) and (vii) in Mission 3, the rest in Missions 4 and 5.
+**Exercise 1 (page 140):** Q1 in Mission 1 · Q2 in Mission 2 · Q3 in Mission 3 · Q4 and Q7 (iii) rollers in Mission 4 · Q5, Q6, Q7 (i) talc and (ii) spikes, Q8, Q9 in Mission 5 · Q10 in Mission 6 · Q11 in Mission 2 · Q12 fill-in-the-blanks: (iv) to (vi) in Mission 2, (i), (ii) and (vii) in Mission 3, (iii), (viii) and (x) in Mission 4, (ix) in Mission 5.
 
-**Exercise 2 (page 143):** Q1 in Mission 6 · Q2 in Mission 7 · Q3 in Mission 8 · Q4 (i) to (iii) and (vii) in Mission 2, (iv) in Mission 6, (v) in Mission 3, (vi) in Mission 1, (viii) to (x) in Mission 7 · Q5 and Q6 in Mission 8.
+**Exercise 2 (page 143):** Q1 (Huygens and Hooke) in Mission 6 · Q2 in Mission 7 · Q3 in Mission 8 · Q4 (i) to (iii) and (vii) in Mission 2, (iv) in Mission 6, (v) in Mission 3, (vi) in Mission 1, (viii) to (x) in Mission 7 · Q5 and Q6 in Mission 8.
 
 ## Mission 1 in this build
 - **Briefing (4 short beats):** Baron Still arrives; what a force is and the five gauntlet moves; what a force can do; units (dyne and newton, plus 1 newton = 1,00,000 dynes, beyond the book).
@@ -40,14 +40,26 @@ questions, then a boss fight against that mission's villain. Each finished missi
 
 Typed answers accept small spelling slips, but the game always shows the correct spelling and lists the words to practise at the end. Fill-in blanks are read aloud as "blank".
 
-## Missions 2 and 3 in this build
+## Missions 2 to 7 in this build
 Each follows the same shape as Mission 1: a short briefing with the villain, four hands-on training activities (the last one against a closing countdown), 14 questions, 2 Think! questions, a hidden bonus and the boss. Several activities ask for a calculation first, such as "each newton sends the frog 5 cm, how many newtons to reach the pad at 2.5 m?" or "on ice each newton slides the puck 0.8 m, how many newtons for 8.8 m?".
 
-## The calculated boss (all three missions)
+## Mission 8: explore and unlock
+Mission 8 swaps the training activities for an exploration. The agent walks through a desert valley (arrow keys or W A S D, or tap the sand on a phone; the action button or E acts on whatever glows nearby).
+- **Five zones, five gates.** Each zone hides a lesson button that needs a little thinking to reach: pick up sand shoes to cross soft sand like a camel; take them off so your weight on a small area presses the pressure plate that lowers a lift; wear them again to reach an island; sharpen a blunt knife on a grindstone so its thin edge cuts a rope; climb a soft dune.
+- **Lessons.** Each button plays a short animated, voiced lesson on a platform in the sky (camel vs horse sinking, thin tyres bursting vs broad double wheels, thin legs sinking vs a wide foundation, blunt vs sharp knife on a rope, dynes and square centimetres). A gate stays shut until its lesson is found.
+- **Pressure locks.** Each gate is a dial puzzle that uses the lesson: camel 6000 N on 0.4 m², tyres needed for an 80,000 N truck, foundation area for a 600,000 N tower, a 30 N push on a 0.01 cm² edge, and a three-dial vault with Exercise 2 Q5 (i) and Q6 (i) and (ii).
+- **Stakes.** Each wrong dial rings Spike's alarm, and he starts the final fight 5% stronger for each ring (up to 70%). A hint costs 20 points in Challenge mode. A fast run earns a time bonus.
+
+## The calculated boss (all missions)
 - Each right answer charges one shot. The player then **works out the force** from the rule on screen and sets it on a dial. Too little and the shot falls short; too much and it flies past the villain.
   - Mission 1: "each newton sends the bolt half a metre", and on some shots a quarter of a metre or a whole metre, with the villain 6 to 15 m away.
   - Mission 2: the dial is in **kgf**, so the player has to turn kgf into newtons (1 kgf = 9.8 N) before working out the distance.
   - Mission 3: a sliding puck, and the villain moves between ice, wood and carpet, so the distance for each newton changes with the surface.
+  - Mission 4: two steps. First beat static friction (10 N on the floor, only 2 N on rollers), then add the newtons for the distance.
+  - Mission 5: air resistance takes newtons away from each shot (10 N for a flat plate, 6 N for a blunt dart, 1 N for a streamlined one), so the player adds that back first.
+  - Mission 6: the dial is in kilograms. Work out the newtons for the distance, then divide by g for that world (W = m × g).
+  - Mission 7: each dart has a different tip area. Force = pressure × area, so a tiny tip needs only a tiny force.
+  - Mission 8: the dial is in **dynes**. Every 10 dynes/cm² sends a dart 1 m, so dynes = metres × 10 × tip area in cm².
 - A metre ruler along the lane shows where each shot landed, so a miss teaches the player how far off they were.
 - **Villain power:** every wrong answer makes the villain bigger and stronger, and so does every miss. Every hit weakens them. If the power bar fills, the villain is too strong: the player chooses **Abort to the Academy** or **Back to training**, which restarts the mission at training so that right answers there and in the questions bring the villain down again.
 - A clock runs the whole fight (3.5 minutes in Learn, 2.5 in Challenge). Five hits win. In Learn mode a Hint button shows the working, at a cost of 20 points.

@@ -270,5 +270,8 @@ input[type=range]{accent-color:var(--cyan);min-width:140px}
 #dlR{width:100%}
 .say.magneta{border-left-color:#ff3a5c;background:rgba(255,58,92,.1)}.say.magneta .who{color:#ff8aa0}
 .say.slick{border-left-color:#39ffb0;background:rgba(57,255,176,.08)}.say.slick .who{color:#8fffd4}
+.say.hector{border-left-color:#7cb8ff;background:rgba(124,184,255,.08)}.say.hector .who{color:#a9d0ff}
+.say.spike{border-left-color:#ff3ad2;background:rgba(255,58,210,.08)}.say.spike .who{color:#ff9bea}
+.say.grinder{border-left-color:#ffb21a;background:rgba(255,178,26,.08)}.say.grinder .who{color:#ffd27a}
 .keypad{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .keypad input{width:140px;font-size:22px;text-align:center}

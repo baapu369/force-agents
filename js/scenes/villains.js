@@ -1,4 +1,4 @@
-// Villains for Missions 2 and 3, built like Baron Still but with their own colours and crowns.
+// Villains for Missions 2 to 5, built like Baron Still but with their own colours and crowns.
 // Each has userData: hit(), setMood(m), tick(dt, t), setPower(k 0..1) which makes them glow and grow.
 import { THREE, mat, glow } from '../engine.js';
 import { neon } from './arena.js';
@@ -6,6 +6,9 @@ import { neon } from './arena.js';
 const KINDS = {
   magneta: { armour: 0x4a0f1e, trim: 0xd9dde4, glow: 0xff3a5c, cape: 0xa0214a, capeE: 0x3a0818 },
   slick: { armour: 0x0e2b2b, trim: 0x9ff5d6, glow: 0x39ffb0, cape: 0x147a64, capeE: 0x06261f },
+  hector: { armour: 0x2a2f38, trim: 0x8a93a3, glow: 0x7cb8ff, cape: 0x2a3a5a, capeE: 0x0a1428 },
+  spike: { armour: 0x2a1238, trim: 0xd29bff, glow: 0xff3ad2, cape: 0x5a1a6a, capeE: 0x24082c },
+  grinder: { armour: 0x3a2a1a, trim: 0xc9a46a, glow: 0xffb21a, cape: 0x5a3a14, capeE: 0x2a1a06 },
 };
 
 export function makeVillain(kind) {
@@ -31,6 +34,26 @@ export function makeVillain(kind) {
     const shoe = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.1, 10, 24, Math.PI), mat(0xd8203a, { r: 0.35 }));
     shoe.position.set(0, 3.0, 0); body.add(shoe);
     for (const sx of [-1, 1]) { const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.22, 12), trim); tip.position.set(sx * 0.32, 2.88, 0); body.add(tip); }
+  } else if (kind === 'hector') {
+    // a heavy kettlebell for a crown, and iron weights on the wrists
+    const iron = mat(0x3a3f4a, { m: 0.9, r: 0.45 });
+    const bell = new THREE.Mesh(new THREE.SphereGeometry(0.3, 20, 14), iron); bell.position.set(0, 3.1, 0); body.add(bell);
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.05, 8, 18, Math.PI), iron); handle.position.set(0, 3.3, 0); body.add(handle);
+    for (const sx of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.18, 18), iron); w.position.set(sx * 1.08, 0.82, 0.45); body.add(w); }
+    torso.scale.set(1.25, 1, 1.15); skirt.scale.set(1.2, 1, 1.2);
+  } else if (kind === 'spike') {
+    // a crown of sharp spikes
+    const sm = mat(0xd29bff, { m: 0.9, r: 0.2 });
+    for (let i = 0; i < 7; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.55, 10), sm); const a = i / 7 * Math.PI * 2; c.position.set(Math.cos(a) * 0.3, 3.05, Math.sin(a) * 0.3); c.rotation.set(Math.sin(a) * 0.35, 0, -Math.cos(a) * 0.35); body.add(c); }
+    for (const sx of [-1, 1]) for (let j = 0; j < 3; j++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.4, 8), sm); c.position.set(sx * (0.62 + j * 0.12), 2.15 - j * 0.05, 0); c.rotation.z = -sx * 1.1; body.add(c); }
+  } else if (kind === 'grinder') {
+    // a spinning gear for a crown, and smaller gears on the shoulders
+    const gear = (r, teeth) => { const gg = new THREE.Group(); const gm = mat(0xc9a46a, { m: 0.9, r: 0.35 });
+      gg.add(new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.28, 8, 24), gm));
+      for (let i = 0; i < teeth; i++) { const t = new THREE.Mesh(new THREE.BoxGeometry(r * 0.32, r * 0.42, r * 0.3), gm); const a = i / teeth * Math.PI * 2; t.position.set(Math.cos(a) * r * 1.22, Math.sin(a) * r * 1.22, 0); t.rotation.z = a; gg.add(t); }
+      return gg; };
+    const crown = gear(0.3, 10); crown.position.set(0, 3.05, 0); body.add(crown); crown.userData.spin = 2.5;
+    for (const sx of [-1, 1]) { const sg = gear(0.16, 8); sg.position.set(sx * 0.75, 2.3, 0.1); body.add(sg); sg.userData.spin = -4 * sx; }
   } else {
     const drop = new THREE.Group(); drop.position.set(0, 3.05, 0); body.add(drop);
     const dm = new THREE.MeshPhysicalMaterial({ color: 0x163c34, roughness: 0.05, metalness: 0.2, clearcoat: 1, emissive: 0x0a3a2c });
@@ -56,7 +79,7 @@ export function makeVillain(kind) {
     gl.emissiveIntensity = 2 + power * 3 + flash * 6 + (mood === 'laugh' ? Math.sin(t * 20) * 1.2 : 0);
     shield.material.opacity = 0.06 + power * 0.18 + flash * 0.4;
     aura.scale.setScalar(3.5 + power * 4);
-    body.children.forEach(o => { if (o.userData.drip !== undefined) { o.position.y -= dt * 0.6; if (o.position.y < 0.1) o.position.y = 1.9; } });
+    body.children.forEach(o => { if (o.userData.spin) o.rotation.z += dt * o.userData.spin * (1 + power); if (o.userData.drip !== undefined) { o.position.y -= dt * 0.6; if (o.position.y < 0.1) o.position.y = 1.9; } });
   };
   return g;
 }
